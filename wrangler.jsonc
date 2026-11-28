@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "phenylalanine-calculator-client",
+  "name": "phenylalaninecalculatorclient",
   "compatibility_date": "2025-04-01",
   "assets": {
     "directory": "./dist/PhenylalanineCalculatorClient/browser",
