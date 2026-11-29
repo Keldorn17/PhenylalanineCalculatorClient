@@ -1,17 +1,8 @@
-import APP_CONFIG from '../../../public/config.json';
+import { getApiBaseUrl } from '../config/app-config';
 
-const env = `${APP_CONFIG.apiHost}${APP_CONFIG.apiPrefix}`;
+const env = getApiBaseUrl();
 
 export const ApiPath = {
-  auth: {
-    authenticate: `${env}/auth/authenticate`,
-    refresh: `${env}/auth/refresh`,
-    logout: `${env}/auth/logout`,
-    register: `${env}/auth/register`,
-    changePassword: `${env}/auth/password`,
-    changeUsername: `${env}/auth/username`,
-  },
-
   foodTypes: {
     get: `${env}/food-types`,
     getById: `${env}/food-types/{}`,

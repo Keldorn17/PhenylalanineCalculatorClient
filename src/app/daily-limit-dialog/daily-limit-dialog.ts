@@ -42,7 +42,7 @@ export class DailyLimitDialog {
   private readonly progressBarService = inject(ProgressBarService);
 
   protected readonly dailyLimitForm: FormGroup = this.formBuilder.group({
-    dailyLimit: [null, [Validators.min(1)]],
+    dailyLimit: [null, [Validators.required, Validators.min(1)]],
   });
 
   protected readonly errorMessage = signal<string | null>(null);
@@ -86,7 +86,7 @@ export class DailyLimitDialog {
       },
       error: (err) => {
         console.error('Failed to update daily limit:', err);
-        this.errorMessage.set('register.errorDailyLimitFailed');
+        this.errorMessage.set('dailyLimitDialog.errorFailed');
       },
     });
   }

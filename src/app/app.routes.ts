@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './auth/guard/auth-guard';
 import { authMatchGuard } from './auth/guard/auth-match-guard';
-import { guestGuard } from './auth/guard/guest-guard';
+import { loginRedirectGuard, registerRedirectGuard } from './auth/guard/keycloak-redirect-guards';
 import { getDailyIntakeResolver } from './home/home-resolver';
 
 export const routes: Routes = [
@@ -31,13 +31,13 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    loadComponent: () => import('./auth/login/login').then((m) => m.Login),
-    canActivate: [guestGuard],
+    loadComponent: () => import('./landing/landing').then((m) => m.Landing),
+    canActivate: [loginRedirectGuard],
   },
   {
     path: 'register',
-    loadComponent: () => import('./auth/register/register').then((m) => m.Register),
-    canActivate: [guestGuard],
+    loadComponent: () => import('./landing/landing').then((m) => m.Landing),
+    canActivate: [registerRedirectGuard],
   },
   {
     path: 'terms-and-privacy',

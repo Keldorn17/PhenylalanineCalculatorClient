@@ -1,61 +1,80 @@
 import {
-  HttpInterceptorFn,
+  HttpContextToken,
   HttpErrorResponse,
-  HttpRequest,
-  HttpHandlerFn,
   HttpEvent,
+  HttpHandlerFn,
+  HttpInterceptorFn,
+  HttpRequest,
 } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable, catchError, switchMap, take, throwError } from 'rxjs';
+import { getApiBaseUrl } from '../config/app-config';
 import { AuthService } from './auth-service';
-import { Observable, throwError } from 'rxjs';
-import { catchError, switchMap } from 'rxjs/operators';
-import { ApiPath } from '../http/api-path';
+
+const AUTH_RETRY_ATTEMPTED = new HttpContextToken<boolean>(() => false);
+
+function isApiRequest(url: string): boolean {
+  const apiBaseUrl = getApiBaseUrl();
+  return url === apiBaseUrl || url.startsWith(`${apiBaseUrl}/`);
+}
 
 export const authInterceptor: HttpInterceptorFn = (
   req: HttpRequest<unknown>,
   next: HttpHandlerFn,
 ): Observable<HttpEvent<unknown>> => {
-  const authService = inject(AuthService);
-
-  if (!req.url.includes('/api/')) {
+  if (!isApiRequest(req.url)) {
     return next(req);
   }
 
-  const isAuthRequest =
-    req.url.includes(ApiPath.auth.authenticate) ||
-    req.url.includes(ApiPath.auth.refresh) ||
-    req.url.includes(ApiPath.auth.register) ||
-    req.url.includes(ApiPath.auth.logout);
+  const authService = inject(AuthService);
+  const router = inject(Router);
 
-  const token = authService.getAccessToken();
+  return authService.getAccessToken().pipe(
+    take(1),
+    switchMap((token) => {
+      const authReq = token
+        ? req.clone({
+            setHeaders: {
+              Authorization: `Bearer ${token}`,
+            },
+          })
+        : req;
 
-  let headers = req.headers;
-  if (token && !isAuthRequest) {
-    headers = headers.set('Authorization', `Bearer ${token}`);
-  }
+      return next(authReq).pipe(
+        catchError((error: unknown) => {
+          if (
+            error instanceof HttpErrorResponse &&
+            error.status === 401 &&
+            !req.context.get(AUTH_RETRY_ATTEMPTED)
+          ) {
+            return authService.refreshSession().pipe(
+              switchMap((loginResponse) => {
+                if (!loginResponse.isAuthenticated || !loginResponse.accessToken) {
+                  authService.clearLocalSession();
+                  void router.navigate(['/']);
+                  return throwError(() => error);
+                }
 
-  const authReq = req.clone({
-    headers,
-    withCredentials: true,
-  });
+                const retriedReq = req.clone({
+                  context: req.context.set(AUTH_RETRY_ATTEMPTED, true),
+                  setHeaders: {
+                    Authorization: `Bearer ${loginResponse.accessToken}`,
+                  },
+                });
+                return next(retriedReq);
+              }),
+              catchError((refreshError: unknown) => {
+                authService.clearLocalSession();
+                void router.navigate(['/']);
+                return throwError(() => refreshError);
+              }),
+            );
+          }
 
-  return next(authReq).pipe(
-    catchError((error: HttpErrorResponse) => {
-      if (error.status === 401 && !isAuthRequest) {
-        return authService.refresh().pipe(
-          switchMap((response) => {
-            const retriedReq = req.clone({
-              withCredentials: true,
-              setHeaders: {
-                Authorization: `Bearer ${response.accessToken}`,
-              },
-            });
-            return next(retriedReq);
-          }),
-          catchError((refreshError) => throwError(() => refreshError)),
-        );
-      }
-      return throwError(() => error);
+          return throwError(() => error);
+        }),
+      );
     }),
   );
 };
