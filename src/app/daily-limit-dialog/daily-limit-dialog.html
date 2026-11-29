@@ -17,14 +17,14 @@
 
   <form [formGroup]="dailyLimitForm" class="daily-limit-form">
     <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>{{ 'register.dailyLimit' | translate }}</mat-label>
+      <mat-label>{{ 'dailyLimitDialog.dailyLimit' | translate }}</mat-label>
       <input
         matInput
         id="dialogDailyLimit"
         type="number"
         min="1"
         formControlName="dailyLimit"
-        [placeholder]="'register.dailyLimitPlaceholder' | translate"
+        [placeholder]="'dailyLimitDialog.dailyLimitPlaceholder' | translate"
       />
       <mat-icon matPrefix>monitor_heart</mat-icon>
       <span matTextSuffix>mg</span>
@@ -32,13 +32,13 @@
         dailyLimitForm.get('dailyLimit')?.touched &&
         dailyLimitForm.get('dailyLimit')?.hasError('required')
       ) {
-        <mat-error>{{ 'register.errorDailyLimitRequired' | translate }}</mat-error>
+        <mat-error>{{ 'dailyLimitDialog.errorRequired' | translate }}</mat-error>
       }
       @if (
         dailyLimitForm.get('dailyLimit')?.touched &&
         dailyLimitForm.get('dailyLimit')?.hasError('min')
       ) {
-        <mat-error>{{ 'register.errorDailyLimitMin' | translate }}</mat-error>
+        <mat-error>{{ 'dailyLimitDialog.errorMin' | translate }}</mat-error>
       }
     </mat-form-field>
   </form>

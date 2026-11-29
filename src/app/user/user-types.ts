@@ -3,7 +3,8 @@ export interface UserRequest {
 }
 
 export interface UserResponse {
+  id: string;
   username: string;
-  dailyLimit: number | null;
   email: string;
+  dailyLimit: number | null;
 }

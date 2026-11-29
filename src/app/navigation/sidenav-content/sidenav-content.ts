@@ -1,6 +1,6 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -26,7 +26,6 @@ import { MenuItem } from '../navigation-types';
 })
 export class SidenavContent {
   private readonly authService = inject(AuthService);
-  private readonly router = inject(Router);
 
   public readonly isCollapsed = input(false);
 
@@ -47,15 +46,12 @@ export class SidenavContent {
       route: '/food-types',
     },
   ]);
-  protected readonly isLoggedIn = computed(() => this.authService.isAuthenticated());
+  protected readonly isLoggedIn = this.authService.isAuthenticated;
 
   protected onLogout(): void {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-    this.authService.logout().subscribe({
-      next: () => this.router.navigate(['/'], { onSameUrlNavigation: 'reload' }),
-      error: () => this.router.navigate(['/'], { onSameUrlNavigation: 'reload' }),
-    });
+    this.authService.logout();
   }
 }

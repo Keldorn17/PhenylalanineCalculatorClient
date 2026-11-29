@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -34,7 +34,7 @@ export class Navigation {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
 
-  protected readonly isLoggedIn = computed(() => this.authService.isAuthenticated());
+  protected readonly isLoggedIn = this.authService.isAuthenticated;
   protected readonly isCollapsed = signal(true);
   protected readonly mobileOpened = signal(false);
 

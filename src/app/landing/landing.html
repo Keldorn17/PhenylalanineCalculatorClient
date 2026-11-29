@@ -9,14 +9,14 @@
     <p class="hero-subtitle">{{ 'landing.heroSubtitle' | translate }}</p>
 
     <div class="hero-actions">
-      <a matButton="filled" routerLink="/register" class="cta-primary">
+      <button type="button" matButton="filled" (click)="register()" class="cta-primary">
         <mat-icon>person_add</mat-icon>
         <span>{{ 'landing.getStarted' | translate }}</span>
-      </a>
-      <a matButton="outlined" routerLink="/login" class="cta-secondary">
+      </button>
+      <button type="button" matButton="outlined" (click)="signIn()" class="cta-secondary">
         <mat-icon>login</mat-icon>
         <span>{{ 'login.signIn' | translate }}</span>
-      </a>
+      </button>
     </div>
   </section>
 

@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { AuthService } from '../auth/auth-service';
 import { ProgressBar } from '../progress-bar/progress-bar';
 import { DateSwitcher } from '../date-switcher/date-switcher';
 import { FoodConsumptionCard } from '../food-consumption/food-consumption-card/food-consumption-card';
@@ -13,7 +13,6 @@ import { FoodConsumptionResponse } from '../food-consumption/food-consumption-ty
   selector: 'landing',
   imports: [
     DatePipe,
-    RouterLink,
     MatButton,
     MatIcon,
     TranslatePipe,
@@ -26,6 +25,7 @@ import { FoodConsumptionResponse } from '../food-consumption/food-consumption-ty
 })
 export class Landing {
   private readonly translateService = inject(TranslateService);
+  private readonly authService = inject(AuthService);
 
   protected readonly today = new Date();
 
@@ -67,4 +67,12 @@ export class Landing {
       },
     ];
   });
+
+  protected signIn(): void {
+    this.authService.login();
+  }
+
+  protected register(): void {
+    this.authService.register();
+  }
 }

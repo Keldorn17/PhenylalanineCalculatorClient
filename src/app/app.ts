@@ -26,7 +26,7 @@ export class App implements OnInit {
   constructor() {
     this.translateService.addLangs(['en', 'hu']);
 
-    const savedLang = localStorage.getItem('lang');
+    const savedLang = typeof localStorage !== 'undefined' ? localStorage.getItem('lang') : null;
     const browserLang = this.translateService.getBrowserLang();
     const initialLang =
       savedLang && ['en', 'hu'].includes(savedLang)
@@ -39,30 +39,43 @@ export class App implements OnInit {
   }
 
   public ngOnInit(): void {
-    this.authService.refresh().subscribe({
-      next: (): void => {
-        console.log('[Auth] Startup session restoration complete.');
-        if (
-          !this.router.url.includes('/register') &&
-          !this.router.url.includes('/terms-and-privacy')
-        ) {
-          this.userService.getUser().subscribe({
-            next: (user): void => {
-              if (!user.dailyLimit) {
-                this.dialog.open(DailyLimitDialog, {
-                  disableClose: true,
-                });
-              }
-            },
-            error: (err: unknown): void => {
-              console.error('[Auth] Failed to check user daily limit on startup:', err);
-            },
-          });
-        }
+    if (!this.authService.isAuthenticated()) {
+      return;
+    }
+
+    const returnUrl = this.authService.consumeReturnUrl();
+    if (returnUrl) {
+      void this.router.navigateByUrl(returnUrl);
+    }
+
+    const currentPath =
+      returnUrl ?? (typeof window !== 'undefined' ? window.location.pathname : this.router.url);
+
+    if (currentPath.startsWith('/terms-and-privacy')) {
+      return;
+    }
+
+    const cachedUser = this.userService.currentUser();
+    if (cachedUser) {
+      this.openDailyLimitDialogIfMissing(cachedUser.dailyLimit);
+      return;
+    }
+
+    this.userService.getUser().subscribe({
+      next: (user): void => {
+        this.openDailyLimitDialogIfMissing(user.dailyLimit);
       },
       error: (err: unknown): void => {
-        console.log('[Auth] No active session on startup:', err);
+        console.error('[Auth] Failed to check user daily limit on startup:', err);
       },
     });
+  }
+
+  private openDailyLimitDialogIfMissing(dailyLimit: number | null): void {
+    if (!dailyLimit) {
+      this.dialog.open(DailyLimitDialog, {
+        disableClose: true,
+      });
+    }
   }
 }
