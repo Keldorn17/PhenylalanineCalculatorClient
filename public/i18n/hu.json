@@ -248,5 +248,12 @@
     "lastPage": "Utolsó oldal",
     "range": "{{start}} – {{end}} / {{length}}",
     "rangeZero": "0 / {{length}}"
+  },
+  "cookieBanner": {
+    "ariaLabel": "Süti tájékoztató",
+    "title": "Sütik és böngésző-tárhely",
+    "message": "A PheSimple kizárólag a hitelesítéshez, biztonsághoz, valamint a nyelvi és téma-beállítások megjegyzéséhez feltétlenül szükséges sütiket és böngésző-tárhelyet használ. Reklám- vagy követő sütiket nem alkalmazunk.",
+    "learnMore": "Adatkezelési tájékoztató",
+    "accept": "Elfogadom"
   }
 }

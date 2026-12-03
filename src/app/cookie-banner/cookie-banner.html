@@ -1,0 +1,27 @@
+@if (isVisible()) {
+  <aside
+    class="cookie-banner"
+    role="region"
+    [attr.aria-label]="'cookieBanner.ariaLabel' | translate"
+  >
+    <div class="cookie-icon" aria-hidden="true">
+      <mat-icon>cookie</mat-icon>
+    </div>
+
+    <div class="cookie-content">
+      <h2 class="cookie-title">{{ 'cookieBanner.title' | translate }}</h2>
+      <p class="cookie-message">
+        {{ 'cookieBanner.message' | translate }}
+        <a routerLink="/terms-and-privacy" class="cookie-link">
+          {{ 'cookieBanner.learnMore' | translate }}
+        </a>
+      </p>
+    </div>
+
+    <div class="cookie-actions">
+      <button type="button" matButton="filled" class="accept-btn" (click)="accept()">
+        {{ 'cookieBanner.accept' | translate }}
+      </button>
+    </div>
+  </aside>
+}
