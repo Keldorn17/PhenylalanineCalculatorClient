@@ -79,6 +79,15 @@ mat-toolbar {
   .spacer {
     flex: 1 1 auto;
   }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 0.15rem;
+    display: block;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
 }
 
 mat-sidenav {
