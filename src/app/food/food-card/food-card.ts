@@ -53,7 +53,7 @@ export class FoodCard {
         data: {
           food: this.food(),
         },
-        width: '480px',
+        width: '560px',
         maxWidth: '95vw',
       })
       .afterClosed()
