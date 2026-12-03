@@ -159,11 +159,169 @@
       </mat-form-field>
     }
 
-    <div class="private-toggle-wrapper">
-      <mat-slide-toggle formControlName="isPrivate">
-        {{ 'food.dialog.isPrivate' | translate }}
-      </mat-slide-toggle>
-      <span class="private-toggle-hint">{{ 'food.dialog.isPrivateHint' | translate }}</span>
+    <mat-expansion-panel
+      class="optional-macros-panel"
+      [class.has-errors]="hasOptionalMacroErrors()"
+      [expanded]="additionalNutritionExpanded()"
+      (opened)="additionalNutritionExpanded.set(true)"
+      (closed)="additionalNutritionExpanded.set(false)"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title class="panel-title">
+          <mat-icon>tune</mat-icon>
+          <span>{{ 'food.dialog.additionalNutrition' | translate }}</span>
+        </mat-panel-title>
+        <mat-panel-description class="panel-description">
+          @if (filledOptionalMacrosCount() > 0) {
+            <span class="filled-badge">
+              {{ 'food.dialog.filledCount' | translate: { count: filledOptionalMacrosCount() } }}
+            </span>
+          } @else {
+            <span>{{ 'food.dialog.additionalNutritionOptional' | translate }}</span>
+          }
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <div class="optional-macros-grid">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.fat' | translate }} (g)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="fat"
+            [placeholder]="'food.dialog.fatPlaceholder' | translate"
+          />
+          <span matTextSuffix>g</span>
+          @if (form.get('fat')?.touched && form.get('fat')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.saturatedFat' | translate }} (g)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="saturatedFat"
+            [placeholder]="'food.dialog.saturatedFatPlaceholder' | translate"
+          />
+          <span matTextSuffix>g</span>
+          @if (form.get('saturatedFat')?.touched && form.get('saturatedFat')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.carbohydrates' | translate }} (g)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="carbohydrates"
+            [placeholder]="'food.dialog.carbohydratesPlaceholder' | translate"
+          />
+          <span matTextSuffix>g</span>
+          @if (form.get('carbohydrates')?.touched && form.get('carbohydrates')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.sugars' | translate }} (g)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="sugars"
+            [placeholder]="'food.dialog.sugarsPlaceholder' | translate"
+          />
+          <span matTextSuffix>g</span>
+          @if (form.get('sugars')?.touched && form.get('sugars')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.fiber' | translate }} (g)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="fiber"
+            [placeholder]="'food.dialog.fiberPlaceholder' | translate"
+          />
+          <span matTextSuffix>g</span>
+          @if (form.get('fiber')?.touched && form.get('fiber')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.salt' | translate }} (g)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="salt"
+            [placeholder]="'food.dialog.saltPlaceholder' | translate"
+          />
+          <span matTextSuffix>g</span>
+          @if (form.get('salt')?.touched && form.get('salt')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'food.sodium' | translate }} (mg)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="any"
+            formControlName="sodium"
+            [placeholder]="'food.dialog.sodiumPlaceholder' | translate"
+          />
+          <span matTextSuffix>mg</span>
+          @if (form.get('sodium')?.touched && form.get('sodium')?.hasError('min')) {
+            <mat-error>{{ 'food.dialog.errorNonNegative' | translate }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </mat-expansion-panel>
+
+    <div class="flags-section">
+      <span class="flags-section-title">{{ 'food.dialog.flagsTitle' | translate }}</span>
+
+      <div class="toggle-item">
+        <mat-slide-toggle formControlName="containsAspartame">
+          <span class="toggle-label-with-icon warning-label">
+            <mat-icon>warning_amber</mat-icon>
+            <span>{{ 'food.dialog.containsAspartame' | translate }}</span>
+          </span>
+        </mat-slide-toggle>
+        <span class="toggle-hint">{{ 'food.dialog.containsAspartameHint' | translate }}</span>
+      </div>
+
+      <div class="toggle-item">
+        <mat-slide-toggle formControlName="containsGelatin">
+          {{ 'food.dialog.containsGelatin' | translate }}
+        </mat-slide-toggle>
+      </div>
+
+      <div class="toggle-item">
+        <mat-slide-toggle formControlName="isPrivate">
+          {{ 'food.dialog.isPrivate' | translate }}
+        </mat-slide-toggle>
+        <span class="toggle-hint">{{ 'food.dialog.isPrivateHint' | translate }}</span>
+      </div>
     </div>
   </form>
 </mat-dialog-content>

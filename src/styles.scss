@@ -119,6 +119,21 @@ input[type='number'] {
   )
 );
 
+.nutrient-picker-menu {
+  max-height: 420px !important;
+
+  .menu-group-header {
+    padding: 0.45rem 1rem 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mat-sys-on-surface-variant);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
 .owl-dt-container,
 .owl-dialog-container .owl-dt-container {
   background-color: var(--mat-sys-surface-container);

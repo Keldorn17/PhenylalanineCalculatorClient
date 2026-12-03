@@ -1,0 +1,109 @@
+<div matDialogTitle class="details-dialog-header">
+  <div class="title-row">
+    <span class="food-title">{{ food.name }}</span>
+    @if (food.isPrivate) {
+      <span class="meta-chip">
+        <mat-icon>visibility_off</mat-icon>
+        <span>{{ 'food.private' | translate }}</span>
+      </span>
+    }
+  </div>
+  @if (food.foodTypeName) {
+    <div class="food-type-row">
+      <mat-icon>restaurant_menu</mat-icon>
+      <span>{{ food.foodTypeName }} ({{ food.multiplier | number: '1.0-0' }} mg/g)</span>
+    </div>
+  }
+</div>
+
+<mat-dialog-content class="details-content">
+  <p class="per-100g-subtitle">{{ 'food.detailsDialog.per100gSubtitle' | translate }}</p>
+
+  <div class="core-macros-grid">
+    <div class="core-macro-card primary-card">
+      <div class="macro-label">
+        <mat-icon>science</mat-icon>
+        <span>{{ 'food.phenylalanine' | translate }}</span>
+      </div>
+      <div class="macro-value">
+        <span class="number">{{ food.phenylalanine | number: '1.0-2' }}</span>
+        <span class="unit">mg</span>
+      </div>
+    </div>
+
+    <div class="core-macro-card">
+      <div class="macro-label">
+        <mat-icon>egg_alt</mat-icon>
+        <span>{{ 'food.protein' | translate }}</span>
+      </div>
+      <div class="macro-value">
+        <span class="number">{{ food.protein | number: '1.0-2' }}</span>
+        <span class="unit">g</span>
+      </div>
+    </div>
+
+    <div class="core-macro-card">
+      <div class="macro-label">
+        <mat-icon>local_fire_department</mat-icon>
+        <span>{{ 'food.calories' | translate }}</span>
+      </div>
+      <div class="macro-value">
+        <span class="number">{{ food.calories | number: '1.0-2' }}</span>
+        <span class="unit">kcal</span>
+      </div>
+    </div>
+  </div>
+
+  @if (hasWarnings) {
+    <div class="warnings-section">
+      <h3 class="section-heading">{{ 'food.detailsDialog.warningsTitle' | translate }}</h3>
+      <div class="warning-list">
+        @if (food.containsAspartame) {
+          <div class="warning-banner warning-aspartame">
+            <mat-icon>warning_amber</mat-icon>
+            <span>{{ 'food.detailsDialog.aspartameWarning' | translate }}</span>
+          </div>
+        }
+        @if (food.containsGelatin) {
+          <div class="warning-banner warning-gelatin">
+            <mat-icon>info_outline</mat-icon>
+            <span>{{ 'food.detailsDialog.gelatinWarning' | translate }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="additional-section">
+    <h3 class="section-heading">{{ 'food.detailsDialog.additionalNutrition' | translate }}</h3>
+
+    @if (additionalRows.length > 0) {
+      <div class="nutrition-table">
+        @for (row of additionalRows; track row.key) {
+          <div class="nutrition-row" [class.sub-row]="row.isSubRow">
+            <span class="row-label">{{ row.labelKey | translate }}</span>
+            <span class="row-value">{{ row.value | number: '1.0-2' }} {{ row.unit }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="empty-additional">{{ 'food.detailsDialog.noAdditionalNutrition' | translate }}</p>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions class="details-actions">
+  <button matButton type="button" (click)="close()">
+    {{ 'food.detailsDialog.close' | translate }}
+  </button>
+  @if (food.canEdit) {
+    <button matButton="outlined" type="button" (click)="edit()">
+      <mat-icon>edit</mat-icon>
+      <span>{{ 'food.detailsDialog.edit' | translate }}</span>
+    </button>
+  }
+  <button matButton="filled" type="button" (click)="consume()">
+    <mat-icon>add</mat-icon>
+    <span>{{ 'food.detailsDialog.logConsumption' | translate }}</span>
+  </button>
+</mat-dialog-actions>

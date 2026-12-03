@@ -14,17 +14,17 @@
       </button>
     </div>
 
-    <div [formGroup]="filterForm" class="search-and-filters-wrapper">
+    <div class="search-and-filters-wrapper">
       <div class="search-bar-row">
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
           <mat-icon matPrefix>search</mat-icon>
           <input
             matInput
             type="text"
-            formControlName="search"
+            [formControl]="searchControl"
             [placeholder]="'food.searchPlaceholder' | translate"
           />
-          @if (filterForm.get('search')?.value) {
+          @if (searchControl.value) {
             <button
               matIconButton
               matSuffix
@@ -37,134 +37,236 @@
           }
         </mat-form-field>
 
-        <button
-          matButton="outlined"
-          type="button"
-          class="filter-toggle-btn"
-          [class.active]="showFilters() || activeExtraFiltersCount() > 0"
-          (click)="toggleFilters()"
-        >
-          <mat-icon
-            [matBadge]="activeExtraFiltersCount() > 0 ? activeExtraFiltersCount() : null"
-            matBadgeSize="small"
-          >
-            tune
-          </mat-icon>
-          <span>{{ 'food.filters.button' | translate }}</span>
-        </button>
+        <div class="sort-controls">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="sort-field">
+            <mat-label>{{ 'food.filters.sortBy' | translate }}</mat-label>
+            <mat-select [value]="sortField()" (selectionChange)="onSortFieldChange($event.value)">
+              @for (opt of sortOptions; track opt.value) {
+                <mat-option [value]="opt.value">{{ opt.labelKey | translate }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          @if (sortField()) {
+            <button
+              matButton="outlined"
+              type="button"
+              class="sort-direction-btn"
+              (click)="toggleSortDirection()"
+              [matTooltip]="
+                (sortDirection() === 'asc'
+                  ? 'food.filters.sortDirectionAsc'
+                  : 'food.filters.sortDirectionDesc'
+                ) | translate
+              "
+              [attr.aria-label]="
+                (sortDirection() === 'asc'
+                  ? 'food.filters.sortDirectionAsc'
+                  : 'food.filters.sortDirectionDesc'
+                ) | translate
+              "
+            >
+              <mat-icon>
+                {{ sortDirection() === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+              </mat-icon>
+            </button>
+          }
+        </div>
       </div>
 
-      @if (showFilters()) {
-        <mat-card appearance="outlined" class="filters-panel">
-          <mat-card-content class="filters-panel-content">
-            <div class="filters-top-row">
-              <div class="filters-toggles">
-                <mat-slide-toggle formControlName="onlyOwn" (change)="applyFilters()">
-                  {{ 'food.filters.onlyOwn' | translate }}
-                </mat-slide-toggle>
+      <div class="inline-filter-bar">
+        <button
+          type="button"
+          class="filter-chip-btn"
+          [class.active]="onlyOwn()"
+          [attr.aria-pressed]="onlyOwn()"
+          (click)="toggleOnlyOwn()"
+        >
+          <mat-icon>{{ onlyOwn() ? 'check' : 'person' }}</mat-icon>
+          <span>{{ 'food.filters.onlyOwn' | translate }}</span>
+        </button>
 
-                <mat-slide-toggle formControlName="onlyPrivate" (change)="applyFilters()">
-                  {{ 'food.filters.onlyPrivate' | translate }}
-                </mat-slide-toggle>
-              </div>
+        <button
+          type="button"
+          class="filter-chip-btn"
+          [class.active]="onlyPrivate()"
+          [attr.aria-pressed]="onlyPrivate()"
+          (click)="toggleOnlyPrivate()"
+        >
+          <mat-icon>{{ onlyPrivate() ? 'check' : 'visibility_off' }}</mat-icon>
+          <span>{{ 'food.filters.onlyPrivate' | translate }}</span>
+        </button>
 
-              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="sort-field">
-                <mat-label>{{ 'food.filters.sortBy' | translate }}</mat-label>
-                <mat-select formControlName="sort" (selectionChange)="applyFilters()">
-                  @for (opt of sortOptions; track opt.value) {
-                    <mat-option [value]="opt.value">{{ opt.labelKey | translate }}</mat-option>
-                  }
-                </mat-select>
-              </mat-form-field>
-            </div>
+        <button
+          type="button"
+          class="filter-chip-btn"
+          [class.active]="aspartameFilter() === 'exclude'"
+          [class.active-warn]="aspartameFilter() === 'include'"
+          [matMenuTriggerFor]="aspartameMenu"
+        >
+          <mat-icon>warning_amber</mat-icon>
+          <span>
+            @if (aspartameFilter() === 'exclude') {
+              {{ 'food.filters.aspartameFree' | translate }}
+            } @else if (aspartameFilter() === 'include') {
+              {{ 'food.filters.aspartameContains' | translate }}
+            } @else {
+              {{ 'food.filters.aspartameAny' | translate }}
+            }
+          </span>
+          <mat-icon class="dropdown-icon">arrow_drop_down</mat-icon>
+        </button>
 
-            <div class="filters-grid">
-              <div class="filter-slider-card">
-                <div class="slider-header">
-                  <span class="slider-label">{{ 'food.protein' | translate }}</span>
-                  <span class="slider-value-badge">
-                    {{ filterForm.get('proteinMin')?.value }} –
-                    {{ filterForm.get('proteinMax')?.value }} g
-                  </span>
-                </div>
-                <mat-slider
-                  [min]="sliderBounds.protein.min"
-                  [max]="sliderBounds.protein.max"
-                  [step]="sliderBounds.protein.step"
-                  discrete
-                >
-                  <input matSliderStartThumb formControlName="proteinMin" />
-                  <input matSliderEndThumb formControlName="proteinMax" />
-                </mat-slider>
-              </div>
+        <mat-menu #aspartameMenu="matMenu">
+          <button mat-menu-item type="button" (click)="setAspartameFilter('any')">
+            <mat-icon>{{ aspartameFilter() === 'any' ? 'check' : '' }}</mat-icon>
+            <span>{{ 'food.filters.any' | translate }}</span>
+          </button>
+          <button mat-menu-item type="button" (click)="setAspartameFilter('exclude')">
+            <mat-icon>{{ aspartameFilter() === 'exclude' ? 'check' : '' }}</mat-icon>
+            <span>{{ 'food.filters.aspartameFree' | translate }}</span>
+          </button>
+          <button mat-menu-item type="button" (click)="setAspartameFilter('include')">
+            <mat-icon>{{ aspartameFilter() === 'include' ? 'check' : '' }}</mat-icon>
+            <span>{{ 'food.filters.aspartameContains' | translate }}</span>
+          </button>
+        </mat-menu>
 
-              <div class="filter-slider-card">
-                <div class="slider-header">
-                  <span class="slider-label">{{ 'food.calories' | translate }}</span>
-                  <span class="slider-value-badge">
-                    {{ filterForm.get('caloriesMin')?.value }} –
-                    {{ filterForm.get('caloriesMax')?.value }} kcal
-                  </span>
-                </div>
-                <mat-slider
-                  [min]="sliderBounds.calories.min"
-                  [max]="sliderBounds.calories.max"
-                  [step]="sliderBounds.calories.step"
-                  discrete
-                >
-                  <input matSliderStartThumb formControlName="caloriesMin" />
-                  <input matSliderEndThumb formControlName="caloriesMax" />
-                </mat-slider>
-              </div>
+        <button
+          type="button"
+          class="filter-chip-btn"
+          [class.active]="gelatinFilter() === 'exclude'"
+          [class.active-tertiary]="gelatinFilter() === 'include'"
+          [matMenuTriggerFor]="gelatinMenu"
+        >
+          <mat-icon>info_outline</mat-icon>
+          <span>
+            @if (gelatinFilter() === 'exclude') {
+              {{ 'food.filters.gelatinFree' | translate }}
+            } @else if (gelatinFilter() === 'include') {
+              {{ 'food.filters.gelatinContains' | translate }}
+            } @else {
+              {{ 'food.filters.gelatinAny' | translate }}
+            }
+          </span>
+          <mat-icon class="dropdown-icon">arrow_drop_down</mat-icon>
+        </button>
 
-              <div class="filter-slider-card">
-                <div class="slider-header">
-                  <span class="slider-label">{{ 'food.phenylalanine' | translate }}</span>
-                  <span class="slider-value-badge">
-                    {{ filterForm.get('pheMin')?.value }} – {{ filterForm.get('pheMax')?.value }} mg
-                  </span>
-                </div>
-                <mat-slider
-                  [min]="sliderBounds.phe.min"
-                  [max]="sliderBounds.phe.max"
-                  [step]="sliderBounds.phe.step"
-                  discrete
-                >
-                  <input matSliderStartThumb formControlName="pheMin" />
-                  <input matSliderEndThumb formControlName="pheMax" />
-                </mat-slider>
-              </div>
+        <mat-menu #gelatinMenu="matMenu">
+          <button mat-menu-item type="button" (click)="setGelatinFilter('any')">
+            <mat-icon>{{ gelatinFilter() === 'any' ? 'check' : '' }}</mat-icon>
+            <span>{{ 'food.filters.any' | translate }}</span>
+          </button>
+          <button mat-menu-item type="button" (click)="setGelatinFilter('exclude')">
+            <mat-icon>{{ gelatinFilter() === 'exclude' ? 'check' : '' }}</mat-icon>
+            <span>{{ 'food.filters.gelatinFree' | translate }}</span>
+          </button>
+          <button mat-menu-item type="button" (click)="setGelatinFilter('include')">
+            <mat-icon>{{ gelatinFilter() === 'include' ? 'check' : '' }}</mat-icon>
+            <span>{{ 'food.filters.gelatinContains' | translate }}</span>
+          </button>
+        </mat-menu>
 
-              <div class="filter-slider-card">
-                <div class="slider-header">
-                  <span class="slider-label">{{ 'foodType.multiplier' | translate }}</span>
-                  <span class="slider-value-badge">
-                    {{ filterForm.get('multiplierMin')?.value }} –
-                    {{ filterForm.get('multiplierMax')?.value }} mg/g
-                  </span>
-                </div>
-                <mat-slider
-                  [min]="sliderBounds.multiplier.min"
-                  [max]="sliderBounds.multiplier.max"
-                  [step]="sliderBounds.multiplier.step"
-                  discrete
-                >
-                  <input matSliderStartThumb formControlName="multiplierMin" />
-                  <input matSliderEndThumb formControlName="multiplierMax" />
-                </mat-slider>
-              </div>
-            </div>
+        <button
+          type="button"
+          class="filter-chip-btn add-filter-btn"
+          [matMenuTriggerFor]="nutrientPickerMenu"
+          [disabled]="allNutrientFiltersAdded()"
+        >
+          <mat-icon>add</mat-icon>
+          <span>{{ 'food.filters.addNutrientFilter' | translate }}</span>
+        </button>
 
-            <div class="filters-actions">
-              <button matButton type="button" (click)="resetFilters()">
-                {{ 'food.filters.reset' | translate }}
+        <mat-menu #nutrientPickerMenu="matMenu" class="nutrient-picker-menu">
+          @for (group of nutrientFilterGroups; track group.labelKey; let isFirst = $first) {
+            @if (!isFirst) {
+              <mat-divider />
+            }
+            <div class="menu-group-header">{{ group.labelKey | translate }}</div>
+            @for (item of group.items; track item.field) {
+              <button
+                mat-menu-item
+                type="button"
+                [disabled]="isNutrientFilterActive(item.field)"
+                (click)="addNutrientFilter(item)"
+              >
+                <mat-icon>{{ isNutrientFilterActive(item.field) ? 'check' : 'tune' }}</mat-icon>
+                <span>{{ item.labelKey | translate }} ({{ item.unit }})</span>
               </button>
-              <button matButton="filled" type="button" (click)="applyFilters()">
-                {{ 'food.filters.apply' | translate }}
+            }
+          }
+        </mat-menu>
+
+        @if (hasActiveFilters()) {
+          <button matButton type="button" class="reset-filters-btn" (click)="resetFilters()">
+            <mat-icon>restart_alt</mat-icon>
+            <span>{{ 'food.filters.reset' | translate }}</span>
+          </button>
+        }
+      </div>
+
+      @if (activeNutrientFilters().length > 0) {
+        <div class="active-nutrient-filters">
+          @for (filter of activeNutrientFilters(); track filter.field) {
+            <div
+              class="nutrient-filter-pill"
+              [class.has-value]="filter.min !== null || filter.max !== null"
+              [class.invalid]="isRangeInvalid(filter)"
+            >
+              <span class="pill-label">
+                {{ filter.labelKey | translate }}
+                <span class="pill-unit">({{ filter.unit }})</span>
+              </span>
+
+              <div class="range-inputs">
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  class="range-input"
+                  [value]="filter.min ?? ''"
+                  [placeholder]="'food.filters.min' | translate"
+                  [attr.aria-label]="
+                    (filter.labelKey | translate) + ' ' + ('food.filters.min' | translate)
+                  "
+                  (input)="onNutrientBoundChange(filter.field, 'min', $event)"
+                />
+                <span class="range-separator">–</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  class="range-input"
+                  [value]="filter.max ?? ''"
+                  [placeholder]="'food.filters.max' | translate"
+                  [attr.aria-label]="
+                    (filter.labelKey | translate) + ' ' + ('food.filters.max' | translate)
+                  "
+                  (input)="onNutrientBoundChange(filter.field, 'max', $event)"
+                />
+              </div>
+
+              @if (isRangeInvalid(filter)) {
+                <mat-icon
+                  class="invalid-range-icon"
+                  [matTooltip]="'food.filters.invalidRange' | translate"
+                >
+                  error_outline
+                </mat-icon>
+              }
+
+              <button
+                type="button"
+                class="remove-pill-btn"
+                (click)="removeNutrientFilter(filter.field)"
+                [matTooltip]="'food.filters.removeFilter' | translate"
+                [attr.aria-label]="'food.filters.removeFilter' | translate"
+              >
+                <mat-icon>close</mat-icon>
               </button>
             </div>
-          </mat-card-content>
-        </mat-card>
+          }
+        </div>
       }
     </div>
 
