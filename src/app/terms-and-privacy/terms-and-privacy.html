@@ -1,224 +1,725 @@
 <div class="terms-container">
-  <div class="page-header">
-    <div class="header-badge">
-      <mat-icon>gavel</mat-icon>
-      <span>Jogi nyilatkozat és Adatkezelés</span>
+  @if (isHungarian()) {
+    <div class="page-header">
+      <div class="header-top-row">
+        <div class="header-badge">
+          <mat-icon>gavel</mat-icon>
+          <span>Jogi nyilatkozat és Adatkezelés</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Nyelv kiválasztása">
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="!isHungarian()"
+            [attr.aria-pressed]="!isHungarian()"
+            (click)="setLanguage('en')"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="isHungarian()"
+            [attr.aria-pressed]="isHungarian()"
+            (click)="setLanguage('hu')"
+          >
+            HU
+          </button>
+        </div>
+      </div>
+      <h1 class="page-title">Felhasználási Feltételek és Adatkezelési Tájékoztató</h1>
+      <p class="page-subtitle">
+        Kérjük, a PheSimple alkalmazás használata és a regisztráció előtt figyelmesen olvassa el az
+        alábbi feltételeket. · Utoljára frissítve: 2026. december 3.
+      </p>
     </div>
-    <h1 class="page-title">Felhasználási Feltételek és Adatkezelési Tájékoztató</h1>
-    <p class="page-subtitle">
-      Kérjük, a PheSimple alkalmazás használata és a regisztráció előtt figyelmesen olvassa el az
-      alábbi feltételeket.
-    </p>
-  </div>
 
-  <mat-card appearance="outlined" class="warning-card">
-    <mat-card-content class="warning-content">
-      <div class="warning-icon">
-        <mat-icon>warning_amber</mat-icon>
+    <mat-card appearance="outlined" class="warning-card">
+      <mat-card-content class="warning-content">
+        <div class="warning-icon">
+          <mat-icon>warning_amber</mat-icon>
+        </div>
+        <div class="warning-text">
+          <h2>Kiemelt Orvosi és Felelősségkizáró Nyilatkozat</h2>
+          <p>
+            A <strong>PheSimple</strong> alkalmazás kizárólag tájékoztató és adminisztratív
+            segédeszközként szolgál a napi fenilalanin-, fehérje- és kalóriabevitel nyomon
+            követésére. Az alkalmazás
+            <strong
+              >nem minősül orvostechnikai eszköznek, orvosi diagnózisnak, szakorvosi javaslatnak
+              vagy hivatalos dietetikai tanácsadásnak</strong
+            >.
+          </p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="terms-card">
+      <mat-card-content class="terms-body">
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>medical_information</mat-icon>
+            <h2>1. Orvosi felelősségkizárás</h2>
+          </div>
+          <p>
+            A fenilketonúria (PKU) és egyéb anyagcsere-betegségek kezelése szigorú szakorvosi és
+            dietetikai felügyeletet igényel. Az alkalmazásban megjelenő adatok, számítások, szorzók
+            és beviteli értékek semmilyen körülmények között nem helyettesítik a kezelőorvossal,
+            anyagcsere-szakrendeléssel vagy szakképzett dietetikussal történő konzultációt.
+          </p>
+          <ul>
+            <li>
+              Étrendjének összeállítását, módosítását vagy a napi egyéni fenilalanin-tűrőképesség
+              (napi limit) meghatározását kizárólag kezelőorvosa vagy dietetikusa útmutatása alapján
+              végezze.
+            </li>
+            <li>
+              Soha ne hagyja figyelmen kívül a szakorvosi tanácsot, és ne halassza el az orvosi
+              segítségkérést az alkalmazásban olvasható vagy számított információk miatt.
+            </li>
+          </ul>
+        </section>
+
+        <mat-divider />
+
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>calculate</mat-icon>
+            <h2>2. Az adatok pontossága és a felelősség teljes kizárása</h2>
+          </div>
+          <p>
+            Az alkalmazás és a benne található élelmiszer-adatbázis (amelynek alapértelmezett
+            tápértékadatai a USA FoodData Central adatbázisból származnak) „adott állapotban” (AS
+            IS) kerül biztosításra, bármiféle kifejezett vagy hallgatólagos garancia nélkül.
+          </p>
+          <ul>
+            <li>
+              <strong>Adatpontatlanságok:</strong> Az előre rögzített vagy a felhasználók által
+              felvitt ételek és ételtípusok tápanyagtartalma (fehérje, kalória, fenilalanin értékek,
+              ételtípusszorzók) eltérhet a tényleges gyártói vagy laboratóriumi értékektől. Az
+              élelmiszerek összetétele gyártónként és gyártási tételenként változhat, ezért minden
+              esetben ellenőrizze a termék csomagolásán szereplő hivatalos tápértékjelölést!
+            </li>
+            <li>
+              <strong>Számítási és szoftverhibák:</strong> A rendszerben előfordulhatnak kerekítési
+              eltérések, adatbázishibák, programozási hibák vagy üzemszünetek.
+            </li>
+            <li>
+              <strong>Kártérítési felelősség kizárása:</strong> Az alkalmazás fejlesztője és
+              üzemeltetője <strong>minden felelősséget kifejezetten kizár</strong> az alkalmazás
+              használatából, a téves számításokból, a hibásan rögzített vagy megjelenített
+              adatokból, illetve a szolgáltatás esetleges elérhetetlenségéből eredő bármilyen
+              közvetlen vagy közvetett egészségügyi, metabolikus, anyagi vagy egyéb károkért.
+            </li>
+            <li>
+              <strong>Saját felelősségre történő használat:</strong> A felhasználó tudomásul veszi
+              és elfogadja, hogy a PheSimple alkalmazást kizárólag saját felelősségére és
+              kockázatára használja, és az üzemeltetővel szemben semmilyen jogcímen nem támaszthat
+              követelést vagy kártérítési igényt.
+            </li>
+          </ul>
+        </section>
+
+        <mat-divider />
+
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>assignment_ind</mat-icon>
+            <h2>3. Felhasználási feltételek</h2>
+          </div>
+          <ul>
+            <li>
+              <strong>Fiók, hitelesítés és biztonság:</strong> A felhasználók saját üzemeltetésű
+              Keycloak hitelesítési szerveren keresztül regisztrálhatnak és jelentkezhetnek be
+              felhasználónév/e-mail cím és jelszó megadásával, vagy opcionálisan Google-fiókkal
+              történő bejelentkezéssel (Sign in with Google). A felhasználó köteles belépési adatait
+              biztonságban tartani, és felel minden, a fiókján keresztül végzett műveletért (saját
+              ételek, ételtípusok, napi fogyasztások rögzítése).
+            </li>
+            <li>
+              <strong>Rendeltetésszerű használat:</strong> A PheSimple kizárólag személyes, nem
+              kereskedelmi célú étrendi és fenilalanin-beviteli naplózó alkalmazás. Tilos a
+              szolgáltatás jogellenes, visszaélésszerű vagy jogosulatlan automatizált igénybevétele.
+            </li>
+            <li>
+              <strong>Korhatár és kiskorúak adatainak kezelése:</strong> A szolgáltatás önálló
+              használata a 16. életévüket betöltött felhasználók számára szól (GDPR 8. cikk és az
+              Infotv. rendelkezései alapján). 16 év alatti gyermek étrendjének nyomon követése
+              kizárólag a szülő vagy törvényes képviselő által, illetve az ő kifejezett
+              hozzájárulásával és felügyeletével történhet.
+            </li>
+            <li>
+              <strong>A szolgáltatás rendelkezésre állása:</strong> Az üzemeltető nem vállal
+              kötelezettséget a szolgáltatás folyamatos, megszakításmentes működésére, és fenntartja
+              a jogot a szolgáltatás funkcióinak módosítására vagy a szolgáltatás előzetes értesítés
+              nélküli megszüntetésére.
+            </li>
+            <li>
+              <strong>Irányadó jog és módosítások:</strong> A jelen feltételekre a magyar jog –
+              különösen a Polgári Törvénykönyvről szóló 2013. évi V. törvény (Ptk.) – irányadó. Az
+              üzemeltető jogosult a jelen tájékoztatót egyoldalúan frissíteni; a módosítások az ezen
+              az oldalon történő közzététellel (a frissítés dátumának feltüntetésével) lépnek
+              hatályba.
+            </li>
+          </ul>
+        </section>
+
+        <mat-divider />
+
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>privacy_tip</mat-icon>
+            <h2>4. Adatkezelési tájékoztató</h2>
+          </div>
+          <p>
+            Az alkalmazás működése során kizárólag a szolgáltatás nyújtásához feltétlenül szükséges
+            adatokat kezeljük a hatályos adatvédelmi előírásoknak – különösen az Európai Parlament
+            és a Tanács (EU) 2016/679 rendeletének (GDPR), az információs önrendelkezési jogról és
+            az információszabadságról szóló 2011. évi CXII. törvénynek (Infotv.), valamint a 2001.
+            évi CVIII. törvénynek – megfelelően.
+          </p>
+          <ul>
+            <li>
+              <strong>Adatkezelő és szolgáltatók adatai:</strong>
+              <ul>
+                <li>
+                  <strong>Adatkezelő megnevezése:</strong> Patai Zoltán (magánszemély, fejlesztő)
+                </li>
+                <li>
+                  <strong>Kapcsolattartási e-mail cím:</strong>
+                  <a href="mailto:patai17.zoltan17@gmail.com">patai17.zoltan17&#64;gmail.com</a>
+                </li>
+                <li>
+                  <strong>Szolgáltatás jellege:</strong> Nem kereskedelmi célú, magánszemély által
+                  üzemeltetett projekt
+                </li>
+                <li>
+                  <strong>Tárhely- és infrastruktúra-szolgáltatók:</strong>
+                  Oracle Cloud Infrastructure (Oracle Corporation, 2300 Oracle Way, Austin, TX
+                  78741, USA) – az alkalmazás backend API-ja, adatbázisa és saját üzemeltetésű
+                  Keycloak hitelesítési szervere az Európai Unión belül, a
+                  <strong>frankfurti adatközpontban (EU Central – Frankfurt, Németország)</strong>
+                  fut; valamint Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA –
+                  Cloudflare Pages a statikus webes felület kiszolgálásához).
+                </li>
+                <li>
+                  <strong>Opcionális külső identitásszolgáltató:</strong> Google LLC (1600
+                  Amphitheatre Parkway, Mountain View, CA 94043, USA) – kizárólag abban az esetben,
+                  ha a felhasználó a Google-fiókkal történő bejelentkezést választja.
+                </li>
+                <li>
+                  <strong>Nemzetközi adattovábbítás (GDPR V. fejezet):</strong> Bár az alkalmazás
+                  adatai és a hitelesítési adatbázis az EU-ban (Frankfurtban) kerülnek tárolásra, a
+                  Cloudflare webes tartalomkiszolgálása vagy az opcionális Google-bejelentkezés
+                  során technikai vagy hitelesítési adatok az EGT-n kívülre (az Egyesült Államokba)
+                  is továbbításra kerülhetnek. Ezek az adattovábbítások az
+                  <strong>EU–USA Adatvédelmi Keretrendszer (EU–U.S. Data Privacy Framework)</strong>
+                  és/vagy az Európai Bizottság által elfogadott
+                  <strong>Általános Szerződési Feltételek (SCC)</strong> garanciái alapján
+                  történnek.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Kezelt adatok köre:</strong>
+              <ul>
+                <li>
+                  <em>Fiók- és hitelesítési adatok (Keycloak):</em> e-mail cím, felhasználónév,
+                  megjelenített név (keresztnév/vezetéknév, amennyiben megadásra került), egyedi
+                  felhasználói azonosító, valamint jelszavas regisztráció esetén titkosított
+                  (hash-elt) jelszó. A hitelesítést saját üzemeltetésű Keycloak szerver kezeli
+                  OpenID Connect (OIDC) protokollon keresztül.
+                </li>
+                <li>
+                  <em>Google-fiókkal történő bejelentkezés (opcionális):</em> Ha a Keycloak
+                  bejelentkezési felületén a Google-lel való bejelentkezést választja, kizárólag az
+                  alapvető, nem érzékeny OpenID Connect jogosultságokat kérjük el
+                  (<code>openid</code>, <code>email</code>, <code>profile</code>). A Google
+                  kizárólag az Ön <strong>egyedi Google-fiók azonosítóját</strong>,
+                  <strong>e-mail címét</strong> és <strong>nevét (megjelenített nevét)</strong>
+                  adja át a Keycloak szerverünk részére. Nem kérünk és nem szerzünk hozzáférést a
+                  Gmail-fiókjához, Google Drive fájljaihoz, névjegyeihez, naptárához vagy bármely
+                  más érzékeny vagy korlátozott Google API-hoz.
+                </li>
+                <li>
+                  <em>Diétás naplóadatok:</em> a felhasználó által opcionálisan megadott napi
+                  fenilalanin limit, a felhasználó által létrehozott egyéni ételek, ételtípusok és a
+                  rögzített napi ételfogyasztási bejegyzések.
+                </li>
+                <li>
+                  <em>Technikai és munkamenet-adatok (sütik és böngésző-tárhely):</em> az OpenID
+                  Connect (OIDC) hitelesítési tokenek és ideiglenes visszairányítási útvonal a
+                  böngésző munkamenet-tárhelyében (<code>sessionStorage</code>), a Keycloak szerver
+                  által beállított munkamenet sütik, a Cloudflare által biztonsági ellenőrzés
+                  (botvédelem, DDoS- és visszaélés-megelőzés) esetén beállított, feltétlenül
+                  szükséges biztonsági sütik (pl. <code>cf_clearance</code>) és hálózati
+                  kérés-metaadatok (IP-cím, országkód), valamint a felhasználói felület nyelvi és
+                  téma-beállításai és a süti-tájékoztató elfogadásának állapota
+                  (<code>localStorage</code>). A PheSimple kizárólag a működéshez, biztonsághoz és
+                  hitelesítéshez <strong>feltétlenül szükséges</strong> sütiket és tárhelyet
+                  használ; reklám-, elemző- (analytics) vagy harmadik féltől származó követő sütiket
+                  nem alkalmaz.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Az adatkezelés célja, jogalapja és a Google-adatok védelme:</strong>
+              <ul>
+                <li>
+                  Az adatkezelés célja kizárólag a felhasználói fiók hitelesítése, a név és e-mail
+                  cím megjelenítése a felületen, a szolgáltatás biztonságának védelme, valamint a
+                  PheSimple étrendi naplózó funkcióinak biztosítása.
+                </li>
+                <li>
+                  Mivel a fenilketonúriával (PKU) vagy egyéb anyagcsere-állapottal összefüggő
+                  étrendi naplózás a GDPR 9. cikke szerinti egészségügyi adatnak (különleges
+                  adatkategóriának) minősülhet, a regisztrációval, a bejelentkezéssel és a jelen
+                  tájékoztató elfogadásával a felhasználó a
+                  <strong>GDPR 6. cikk (1) bekezdés a) és b) pontja</strong>, valamint a
+                  <strong
+                    >GDPR 9. cikk (2) bekezdés a) pontja szerinti kifejezett hozzájárulását</strong
+                  >
+                  adja adatai kezeléséhez. A Cloudflare-en keresztüli hálózati védelem, bot-szűrés
+                  és kéréskorlátozás (rate limiting) jogalapja az üzemeltető jogos érdeke a
+                  szolgáltatás biztonságának és rendelkezésre állásának megőrzésére (<strong
+                    >GDPR 6. cikk (1) bekezdés f) pontja</strong
+                  >).
+                </li>
+                <li>
+                  <strong>Google felhasználói adatok kezelése és továbbításának tilalma:</strong> A
+                  Google-bejelentkezés során kapott adatokat kizárólag az Ön PheSimple fiókjának
+                  létrehozására, összekapcsolására, bejelentkeztetésére és profilnevének
+                  megjelenítésére használjuk fel. A Google-től kapott adatokat (és az alkalmazás
+                  egyéb felhasználói adatait) <strong>soha nem értékesítjük</strong>, nem adjuk át
+                  harmadik félnek hirdetési, marketing- vagy profilalkotási célból, és nem
+                  használjuk fel mesterséges intelligencia (AI) vagy gépi tanulási modellek
+                  tanítására. A Google API-kon keresztül kapott információk felhasználása megfelel a
+                  <a
+                    href="https://developers.google.com/terms/api-services-user-data-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Google API Services User Data Policy</a
+                  >
+                  előírásainak, beleértve a korlátozott felhasználásra (Limited Use) vonatkozó
+                  követelményeket.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Adatbiztonság (GDPR 32. cikk):</strong> Megfelelő technikai és szervezési
+              intézkedéseket alkalmazunk adatai védelme érdekében, beleértve a titkosított
+              adatátvitelt (HTTPS/TLS), a Keycloak szerveren biztonságosan hash-elt jelszótárolást,
+              az OAuth 2.0 / OpenID Connect alapú hitelesítést, az EU-n belüli (frankfurti)
+              adattárolást, valamint a korlátozott rendszergazdai hozzáférést.
+            </li>
+            <li>
+              <strong>Adatmegőrzés, hozzáférés visszavonása és fiók törlése:</strong>
+              <ul>
+                <li>
+                  A személyes adatokat kizárólag a felhasználói fiók fennállásáig őrizzük meg.
+                </li>
+                <li>
+                  <strong>Fiók kezelése és Google-kapcsolat megszüntetése:</strong> Profiladatait,
+                  jelszavát és az összekapcsolt külső fiókokat (pl. Google) bármikor módosíthatja a
+                  <em>Felhasználói Beállítások → Fiók Kezelése</em> menüpontban (Keycloak Account
+                  Console), továbbá a Google-fiók hozzáférését bármikor visszavonhatja a Google
+                  biztonsági beállításaiban (<a
+                    href="https://myaccount.google.com/permissions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >myaccount.google.com/permissions</a
+                  >).
+                </li>
+                <li>
+                  <strong>Fiók törlése:</strong> A felhasználó bármikor jogosult fiókjának végleges
+                  törlésére a <em>Felhasználói Beállítások → Fiók Törlése</em> menüpontban, vagy az
+                  adatkezelőhöz intézett e-mailes megkereséssel. A fiók törlésekor maga a
+                  felhasználói fiók, a személyes adatok (e-mail cím, felhasználónév, név, Keycloak
+                  fiókadatok, napi limit) és a napi ételfogyasztási naplóbejegyzések véglegesen
+                  törlésre kerülnek. A felhasználó által korábban létrehozott ételek és ételtípusok
+                  az adatbázis integritásának megőrzése érdekében törölt (<em>deleted</em>) jelölést
+                  kapnak, és a felhasználóhoz való hozzárendelésük véglegesen megszűnik
+                  (anonimizálásra kerülnek, így a továbbiakban semmilyen módon nem köthetők a törölt
+                  felhasználóhoz).
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Felhasználói jogok és felügyeleti hatóság:</strong> A GDPR értelmében Ön
+              jogosult adataihoz hozzáférni, azok helyesbítését, törlését vagy kezelésük
+              korlátozását kérni, gyakorolni az adathordozhatósághoz való jogát, valamint bármikor
+              visszavonni hozzájárulását. Amennyiben megítélése szerint személyes adatainak kezelése
+              sérti a hatályos adatvédelmi jogszabályokat, panaszával közvetlenül az adatkezelőhöz
+              fordulhat a fenti e-mail címen, továbbá jogosult panaszt benyújtani a nemzeti
+              felügyeleti hatósághoz:
+              <ul>
+                <li>
+                  <strong>Hatóság megnevezése:</strong> Nemzeti Adatvédelmi és Információszabadság
+                  Hatóság (NAIH)
+                </li>
+                <li><strong>Cím:</strong> 1055 Budapest, Falk Miksa utca 9-11.</li>
+                <li>
+                  <strong>Weboldal:</strong>
+                  <a href="https://naih.hu" target="_blank" rel="noopener noreferrer"
+                    >https://naih.hu</a
+                  >
+                </li>
+                <li>
+                  <strong>E-mail:</strong>
+                  <a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat&#64;naih.hu</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <div class="page-header">
+      <div class="header-top-row">
+        <div class="header-badge">
+          <mat-icon>gavel</mat-icon>
+          <span>Legal Notice &amp; Privacy</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Select language">
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="!isHungarian()"
+            [attr.aria-pressed]="!isHungarian()"
+            (click)="setLanguage('en')"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="isHungarian()"
+            [attr.aria-pressed]="isHungarian()"
+            (click)="setLanguage('hu')"
+          >
+            HU
+          </button>
+        </div>
       </div>
-      <div class="warning-text">
-        <h2>Kiemelt Orvosi és Felelősségkizáró Nyilatkozat</h2>
-        <p>
-          A <strong>PheSimple</strong> alkalmazás kizárólag tájékoztató és adminisztratív
-          segédeszközként szolgál a napi fenilalanin-, fehérje- és kalóriabevitel nyomon követésére.
-          Az alkalmazás
-          <strong
-            >nem minősül orvostechnikai eszköznek, orvosi diagnózisnak, szakorvosi javaslatnak vagy
-            hivatalos dietetikai tanácsadásnak</strong
-          >.
-        </p>
-      </div>
-    </mat-card-content>
-  </mat-card>
+      <h1 class="page-title">Terms of Use and Privacy Policy</h1>
+      <p class="page-subtitle">
+        Please read these Terms of Use and Privacy Policy carefully before registering for or using
+        the PheSimple application. · Last updated: December 3, 2026
+      </p>
+    </div>
 
-  <mat-card appearance="outlined" class="terms-card">
-    <mat-card-content class="terms-body">
-      <section class="terms-section">
-        <div class="section-title">
-          <mat-icon>medical_information</mat-icon>
-          <h2>1. Orvosi felelősségkizárás</h2>
+    <mat-card appearance="outlined" class="warning-card">
+      <mat-card-content class="warning-content">
+        <div class="warning-icon">
+          <mat-icon>warning_amber</mat-icon>
         </div>
-        <p>
-          A fenilketonúria (PKU) és egyéb anyagcsere-betegségek kezelése szigorú szakorvosi és
-          dietetikai felügyeletet igényel. Az alkalmazásban megjelenő adatok, számítások, szorzók és
-          beviteli értékek semmilyen körülmények között nem helyettesítik a kezelőorvossal,
-          anyagcsere-szakrendeléssel vagy szakképzett dietetikussal történő konzultációt.
-        </p>
-        <ul>
-          <li>
-            Étrendjének összeállítását, módosítását vagy a napi egyéni fenilalanin-tűrőképesség
-            (napi limit) meghatározását kizárólag kezelőorvosa vagy dietetikusa útmutatása alapján
-            végezze.
-          </li>
-          <li>
-            Soha ne hagyja figyelmen kívül a szakorvosi tanácsot, és ne halassza el az orvosi
-            segítségkérést az alkalmazásban olvasható vagy számított információk miatt.
-          </li>
-        </ul>
-      </section>
-
-      <mat-divider />
-
-      <section class="terms-section">
-        <div class="section-title">
-          <mat-icon>calculate</mat-icon>
-          <h2>2. Az adatok pontossága és a felelősség teljes kizárása</h2>
+        <div class="warning-text">
+          <h2>Important Medical &amp; Liability Disclaimer</h2>
+          <p>
+            <strong>PheSimple</strong> is provided strictly as an informational and personal
+            tracking aid for monitoring daily phenylalanine, protein, and calorie intake. This
+            application is
+            <strong
+              >not a medical device and does not provide medical diagnosis, clinical advice, or
+              professional nutritional counseling</strong
+            >.
+          </p>
         </div>
-        <p>
-          Az alkalmazás és a benne található élelmiszer-adatbázis „adott állapotban” (AS IS) kerül
-          biztosításra, bármiféle kifejezett vagy hallgatólagos garancia nélkül.
-        </p>
-        <ul>
-          <li>
-            <strong>Adatpontatlanságok:</strong> Az előre rögzített vagy a felhasználók által
-            felvitt ételek és ételtípusok tápanyagtartalma (fehérje, kalória, fenilalanin értékek,
-            ételtípusszorzók) eltérhet a tényleges gyártói vagy laboratóriumi értékektől. Az
-            élelmiszerek összetétele gyártónként és gyártási tételenként változhat, ezért minden
-            esetben ellenőrizze a termék csomagolásán szereplő hivatalos tápértékjelölést!
-          </li>
-          <li>
-            <strong>Számítási és szoftverhibák:</strong> A rendszerben előfordulhatnak kerekítési
-            eltérések, adatbázishibák, programozási hibák vagy üzemszünetek.
-          </li>
-          <li>
-            <strong>Kártérítési felelősség kizárása:</strong> Az alkalmazás fejlesztője és
-            üzemeltetője <strong>minden felelősséget kifejezetten kizár</strong> az alkalmazás
-            használatából, a téves számításokból, a hibásan rögzített vagy megjelenített adatokból,
-            illetve a szolgáltatás esetleges elérhetetlenségéből eredő bármilyen közvetlen vagy
-            közvetett egészségügyi, metabolikus, anyagi vagy egyéb károkért.
-          </li>
-          <li>
-            <strong>Saját felelősségre történő használat:</strong> A felhasználó tudomásul veszi és
-            elfogadja, hogy a PheSimple alkalmazást kizárólag saját felelősségére és kockázatára
-            használja, és az üzemeltetővel szemben semmilyen jogcímen nem támaszthat követelést vagy
-            kártérítési igényt.
-          </li>
-        </ul>
-      </section>
+      </mat-card-content>
+    </mat-card>
 
-      <mat-divider />
+    <mat-card appearance="outlined" class="terms-card">
+      <mat-card-content class="terms-body">
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>medical_information</mat-icon>
+            <h2>1. Medical Disclaimer</h2>
+          </div>
+          <p>
+            Managing phenylketonuria (PKU) and other metabolic conditions requires strict medical
+            and dietetic supervision. Data, calculations, food-type multipliers, and daily intake
+            totals shown in PheSimple must never replace consultation with your physician, metabolic
+            specialist, or registered dietitian.
+          </p>
+          <ul>
+            <li>
+              Always determine and adjust your diet plan and daily phenylalanine tolerance (daily
+              limit) exclusively under the guidance of your healthcare provider or dietitian.
+            </li>
+            <li>
+              Never disregard professional medical advice or delay seeking medical care because of
+              information displayed or calculated in this application.
+            </li>
+          </ul>
+        </section>
 
-      <section class="terms-section">
-        <div class="section-title">
-          <mat-icon>assignment_ind</mat-icon>
-          <h2>3. Felhasználási feltételek</h2>
-        </div>
-        <ul>
-          <li>
-            <strong>Fiók és biztonság:</strong> A felhasználó köteles a regisztráció során megadott
-            belépési adatait biztonságban tartani. A fiókon keresztül végzett minden műveletért
-            (saját ételek, ételtípusok, napi fogyasztások rögzítése) a felhasználó felel.
-          </li>
-          <li>
-            <strong>A szolgáltatás rendelkezésre állása:</strong> Az üzemeltető nem vállal
-            kötelezettséget a szolgáltatás folyamatos, megszakításmentes működésére, és fenntartja a
-            jogot a szolgáltatás funkcióinak módosítására vagy a szolgáltatás előzetes értesítés
-            nélküli megszüntetésére.
-          </li>
-        </ul>
-      </section>
+        <mat-divider />
 
-      <mat-divider />
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>calculate</mat-icon>
+            <h2>2. Data Accuracy and Limitation of Liability</h2>
+          </div>
+          <p>
+            PheSimple and its built-in food database (whose default nutrition values are sourced
+            from USA FoodData Central) are provided “AS IS”, without warranties of any kind, whether
+            express or implied.
+          </p>
+          <ul>
+            <li>
+              <strong>Nutritional inaccuracies:</strong> Default or user-entered nutritional values
+              (protein, calories, phenylalanine content, and food-type multipliers) may differ from
+              actual manufacturer or laboratory values. Product formulations change by brand and
+              batch—always verify the official nutrition label on the product packaging.
+            </li>
+            <li>
+              <strong>Calculation and software errors:</strong> Rounding differences, database
+              issues, software defects, or service interruptions may occur.
+            </li>
+            <li>
+              <strong>Exclusion of liability:</strong> To the fullest extent permitted by applicable
+              law, the developer and operator of PheSimple
+              <strong>expressly disclaims all liability</strong> for any direct or indirect health,
+              metabolic, financial, or other damages arising from the use of the application,
+              inaccurate calculations or entries, or service unavailability.
+            </li>
+            <li>
+              <strong>Use at your own risk:</strong> By using PheSimple, you acknowledge and agree
+              that you use the application solely at your own risk and responsibility.
+            </li>
+          </ul>
+        </section>
 
-      <section class="terms-section">
-        <div class="section-title">
-          <mat-icon>privacy_tip</mat-icon>
-          <h2>4. Adatkezelési tájékoztató</h2>
-        </div>
-        <p>
-          Az alkalmazás működése során kizárólag a szolgáltatás nyújtásához feltétlenül szükséges
-          adatokat kezeljük a hatályos adatvédelmi előírásoknak (GDPR és a 2001. évi CVIII. törvény)
-          megfelelően.
-        </p>
-        <ul>
-          <li>
-            <strong>Adatkezelő és tárhelyszolgáltató adatai:</strong>
-            <ul>
-              <li>
-                <strong>Adatkezelő megnevezése:</strong> Patai Zoltán (magánszemély, fejlesztő)
-              </li>
-              <li>
-                <strong>Kapcsolattartási e-mail cím:</strong>
-                <a href="mailto:patai17.zoltan17@gmail.com"> patai17.zoltan17&#64;gmail.com</a>
-              </li>
-              <li>
-                <strong>Szolgáltatás jellege:</strong> Nem kereskedelmi célú, magánszemély által
-                üzemeltetett projekt
-              </li>
-              <li>
-                <strong>Tárhelyszolgáltatók adatai:</strong> Cloudflare, Inc. (101 Townsend St, San
-                Francisco, CA 94107, USA – Cloudflare Pages) és Oracle Corporation / Oracle Cloud
-                Infrastructure (2300 Oracle Way, Austin, TX 78741, USA)
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>Kezelt adatok köre:</strong>
-            <ul>
-              <li>
-                <em>Regisztrációs adatok:</em> e-mail cím, felhasználónév és titkosított (hash-elt)
-                jelszó.
-              </li>
-              <li>
-                <em>Diétás naplóadatok:</em> a felhasználó által opcionálisan megadott napi
-                fenilalanin limit, a felhasználó által létrehozott egyéni ételek, ételtípusok és a
-                rögzített napi ételfogyasztási bejegyzések.
-              </li>
-              <li>
-                <em>Technikai adatok:</em> a biztonságos munkamenet-kezeléshez szükséges sütik
-                (HttpOnly refresh token cookie), valamint a felhasználói felület nyelvi és
-                téma-beállításai (LocalStorage).
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>Az adatkezelés célja és jogalapja (különleges adatkategóriák):</strong> Az
-            adatkezelés célja kizárólag a PheSimple naplózó funkcióinak biztosítása az adott
-            felhasználó számára. Mivel a fenilketonúriával (PKU) vagy egyéb anyagcsere-állapottal
-            összefüggő étrendi naplózás a GDPR 9. cikke szerinti egészségügyi adatnak (különleges
-            adatkategóriának) minősülhet, a regisztrációval és a jelen tájékoztató elfogadásával a
-            felhasználó a <strong>GDPR 6. cikk (1) bekezdés a) pontja</strong>, valamint a
-            <strong>GDPR 9. cikk (2) bekezdés a) pontja szerinti kifejezett hozzájárulását</strong>
-            adja a napi ételfogyasztási és anyagcsere-naplóadatainak kezeléséhez. Az adatokat
-            harmadik félnek marketing vagy kereskedelmi célból nem adjuk át és nem értékesítjük.
-          </li>
-          <li>
-            <strong>Adattörlés és felhasználói jogok:</strong> A felhasználó bármikor jogosult
-            adatainak módosítására vagy fiókjának törlésére a
-            <em>Felhasználói beállítások → Fiók törlése</em> menüpontban. A fiók törlésekor maga a
-            felhasználói fiók, a személyes adatok (e-mail cím, felhasználónév, jelszó, napi limit)
-            és a napi ételfogyasztási naplóbejegyzések véglegesen törlésre kerülnek. A felhasználó
-            által korábban létrehozott ételek és ételtípusok az adatbázis integritásának megőrzése
-            érdekében törölt (<em>deleted</em>) jelölést kapnak, és a felhasználóhoz való
-            hozzárendelésük véglegesen megszűnik (anonimizálásra kerülnek, így a továbbiakban
-            semmilyen módon nem köthetők a törölt felhasználóhoz).
-          </li>
-          <li>
-            <strong>Jogorvoslati lehetőség és felügyeleti hatóság:</strong> Amennyiben a felhasználó
-            megítélése szerint a személyes adatainak kezelése sérti a hatályos adatvédelmi
-            jogszabályokat, panaszával közvetlenül az adatkezelőhöz fordulhat a fenti
-            kapcsolattartási e-mail címen, továbbá jogosult panaszt benyújtani a nemzeti felügyeleti
-            hatósághoz:
-            <ul>
-              <li>
-                <strong>Hatóság megnevezése:</strong> Nemzeti Adatvédelmi és Információszabadság
-                Hatóság (NAIH)
-              </li>
-              <li><strong>Cím:</strong> 1055 Budapest, Falk Miksa utca 9-11.</li>
-              <li>
-                <strong>Weboldal:</strong>
-                <a href="https://naih.hu" target="_blank" rel="noopener noreferrer">
-                  https://naih.hu</a
-                >
-              </li>
-              <li>
-                <strong>E-mail:</strong>
-                <a href="mailto:ugyfelszolgalat@naih.hu"> ugyfelszolgalat&#64;naih.hu</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-    </mat-card-content>
-  </mat-card>
+        <mat-divider />
+
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>assignment_ind</mat-icon>
+            <h2>3. Terms of Use</h2>
+          </div>
+          <ul>
+            <li>
+              <strong>Account, authentication, and security:</strong> Users may register and sign in
+              via our self-hosted Keycloak identity server using a username/email and password, or
+              optionally via Sign in with Google. You are responsible for safeguarding your login
+              credentials and for all activities performed under your account (such as managing
+              custom foods, food types, and daily consumption logs).
+            </li>
+            <li>
+              <strong>Acceptable use:</strong> PheSimple is a personal, non-commercial dietary
+              logging application. Any unlawful, abusive, or unauthorized automated use of the
+              service is prohibited.
+            </li>
+            <li>
+              <strong>Age requirement &amp; minors:</strong> Independent use of the service is
+              intended for users aged 16 and over (in accordance with GDPR Article 8 and the
+              Hungarian Info Act). Dietary tracking for a child under 16 must be carried out by a
+              parent or legal guardian, or with their explicit consent and supervision.
+            </li>
+            <li>
+              <strong>Service availability:</strong> The operator makes no guarantee of continuous,
+              uninterrupted availability and reserves the right to modify features or discontinue
+              the service at any time without prior notice.
+            </li>
+            <li>
+              <strong>Governing law &amp; updates:</strong> These Terms are governed by the laws of
+              Hungary (in particular Act V of 2013 on the Civil Code – Ptk.). The operator may
+              update this document from time to time; changes take effect when published on this
+              page with an updated revision date.
+            </li>
+          </ul>
+        </section>
+
+        <mat-divider />
+
+        <section class="terms-section">
+          <div class="section-title">
+            <mat-icon>privacy_tip</mat-icon>
+            <h2>4. Privacy Policy</h2>
+          </div>
+          <p>
+            We collect and process only the personal data strictly necessary to operate PheSimple,
+            in compliance with the EU General Data Protection Regulation (Regulation (EU) 2016/679 –
+            GDPR), Hungary’s Act CXII of 2011 on the Right of Informational Self-Determination and
+            on Freedom of Information (Infotv.), and Act CVIII of 2001.
+          </p>
+          <ul>
+            <li>
+              <strong>Data Controller and Service Providers:</strong>
+              <ul>
+                <li>
+                  <strong>Data Controller:</strong> Zoltán Patai (private individual, developer)
+                </li>
+                <li>
+                  <strong>Contact email:</strong>
+                  <a href="mailto:patai17.zoltan17@gmail.com">patai17.zoltan17&#64;gmail.com</a>
+                </li>
+                <li>
+                  <strong>Nature of service:</strong> Non-commercial personal project operated by an
+                  individual developer
+                </li>
+                <li>
+                  <strong>Hosting &amp; infrastructure providers:</strong> Oracle Cloud
+                  Infrastructure (Oracle Corporation, 2300 Oracle Way, Austin, TX 78741, USA) — our
+                  backend API, database, and self-hosted Keycloak authentication server are hosted
+                  within the European Union in the
+                  <strong>EU Central (Frankfurt, Germany)</strong> data center; and Cloudflare, Inc.
+                  (101 Townsend St, San Francisco, CA 94107, USA – Cloudflare Pages for static
+                  frontend web hosting).
+                </li>
+                <li>
+                  <strong>Optional third-party identity provider:</strong> Google LLC (1600
+                  Amphitheatre Parkway, Mountain View, CA 94043, USA) — used solely if you choose to
+                  sign in with Google.
+                </li>
+                <li>
+                  <strong>International data transfers (GDPR Chapter V):</strong> While application
+                  data and our authentication database are stored in the EU (Frankfurt, Germany),
+                  static web delivery via Cloudflare or optional Sign in with Google may involve
+                  technical or authentication data transfers outside the EEA to the United States.
+                  Such transfers rely on the
+                  <strong>EU–U.S. Data Privacy Framework (DPF)</strong> and/or European Commission
+                  <strong>Standard Contractual Clauses (SCCs)</strong>.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Data We Collect:</strong>
+              <ul>
+                <li>
+                  <em>Account &amp; authentication data (Keycloak):</em> email address, username,
+                  display name (first/last name if provided), unique user identifier, and (for
+                  password-based accounts) securely hashed password, managed by our self-hosted
+                  Keycloak server using OpenID Connect (OIDC).
+                </li>
+                <li>
+                  <em>Google Sign-In data (optional):</em> If you choose to sign in with Google on
+                  the Keycloak login page, we request only the basic non-sensitive OpenID Connect
+                  scopes (<code>openid</code>, <code>email</code>, <code>profile</code>). We receive
+                  solely your <strong>Google unique account identifier</strong>,
+                  <strong>email address</strong>, and <strong>name / display name</strong>. We do
+                  <strong>not</strong> request or access your Gmail, Google Drive, Contacts,
+                  Calendar, or any other sensitive or restricted Google APIs.
+                </li>
+                <li>
+                  <em>Dietary log data:</em> your optional daily phenylalanine limit, custom foods
+                  and food types you create, and your daily food consumption entries.
+                </li>
+                <li>
+                  <em>Technical &amp; session data (cookies &amp; browser storage):</em> OIDC
+                  authentication tokens and temporary post-login redirect state stored in browser
+                  session storage (<code>sessionStorage</code>), authentication session cookies set
+                  by our Keycloak server, strictly necessary Cloudflare security cookies (such as
+                  <code>cf_clearance</code>) and network request metadata (IP address, country code)
+                  processed when security challenges, bot protection, or rate limiting are
+                  triggered, and interface preferences (language, light/dark theme, and cookie
+                  notice acknowledgement) stored in <code>localStorage</code>. PheSimple uses
+                  <strong>only strictly necessary</strong> cookies and browser storage for
+                  authentication, security, and interface preferences—no advertising, analytics, or
+                  third-party tracking cookies are used.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>How We Use Your Data, Legal Basis &amp; Google User Data Protection:</strong>
+              <ul>
+                <li>
+                  Your data is used solely to authenticate your account, display your name and email
+                  within the app, protect service security, and provide PheSimple’s personal dietary
+                  tracking functionality.
+                </li>
+                <li>
+                  Because dietary tracking related to PKU or other metabolic conditions may
+                  constitute health-related data under GDPR Article 9, registering, signing in, and
+                  accepting this policy provides your explicit consent under
+                  <strong>GDPR Article 6(1)(a)</strong>, <strong>Article 6(1)(b)</strong>, and
+                  <strong>Article 9(2)(a)</strong>. Network security, bot mitigation, and rate
+                  limiting provided via Cloudflare rely on our legitimate interest in keeping the
+                  service secure and available (<strong>GDPR Article 6(1)(f)</strong>).
+                </li>
+                <li>
+                  <strong>Google User Data protection &amp; Limited Use:</strong> Information
+                  obtained via Google Sign-In is used exclusively to create, link, and authenticate
+                  your PheSimple account and display your profile name and email in the app. We
+                  <strong>never sell, rent, or transfer</strong> Google user data (or any other user
+                  data) to third parties for advertising, marketing, profiling, or training AI or
+                  machine learning models. PheSimple’s use of information received from Google APIs
+                  adheres to the
+                  <a
+                    href="https://developers.google.com/terms/api-services-user-data-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Google API Services User Data Policy</a
+                  >, including the Limited Use requirements.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Data Security (GDPR Article 32):</strong> We implement appropriate technical
+              and organizational measures to protect your data, including encrypted data
+              transmission (HTTPS/TLS), securely hashed password storage and OAuth 2.0 / OpenID
+              Connect authentication via Keycloak, EU-hosted infrastructure (Frankfurt, Germany),
+              and restricted administrative access.
+            </li>
+            <li>
+              <strong>Data Retention, Revoking Access &amp; Account Deletion:</strong>
+              <ul>
+                <li>
+                  We retain your personal data only for as long as your account remains active.
+                </li>
+                <li>
+                  <strong>Managing your account &amp; unlinking Google:</strong> You can update your
+                  profile, password, and linked external sign-in providers (such as Google) at any
+                  time via <em>User Settings → Manage Account</em> (Keycloak Account Console). You
+                  can also revoke PheSimple’s access to your Google account at any time in your
+                  Google Account permissions (<a
+                    href="https://myaccount.google.com/permissions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >myaccount.google.com/permissions</a
+                  >).
+                </li>
+                <li>
+                  <strong>Deleting your account:</strong> You may permanently delete your account at
+                  any time via <em>User Settings → Delete Account</em>, or by emailing the Data
+                  Controller. Upon deletion, your user account, personal data (email address,
+                  username, name, Keycloak identity record, and daily limit), and all daily food
+                  consumption logs are permanently deleted. Custom foods and food types you
+                  previously created are marked as deleted and permanently disassociated/anonymized
+                  from your account to preserve database integrity.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Your GDPR Rights &amp; Supervisory Authority:</strong> Under the GDPR, you
+              have the right to access, rectify, erase, or restrict the processing of your personal
+              data, request data portability, and withdraw your consent at any time. If you believe
+              your personal data has been processed unlawfully, please contact the Data Controller
+              at the email address above; you also have the right to lodge a complaint with the
+              Hungarian National Authority for Data Protection and Freedom of Information (NAIH) or
+              your local supervisory authority:
+              <ul>
+                <li>
+                  <strong>Authority:</strong> National Authority for Data Protection and Freedom of
+                  Information (Nemzeti Adatvédelmi és Információszabadság Hatóság – NAIH)
+                </li>
+                <li><strong>Address:</strong> 1055 Budapest, Falk Miksa utca 9-11., Hungary</li>
+                <li>
+                  <strong>Website:</strong>
+                  <a href="https://naih.hu" target="_blank" rel="noopener noreferrer"
+                    >https://naih.hu</a
+                  >
+                </li>
+                <li>
+                  <strong>Email:</strong>
+                  <a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat&#64;naih.hu</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </mat-card-content>
+    </mat-card>
+  }
 </div>
