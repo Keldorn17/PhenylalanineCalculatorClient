@@ -11,6 +11,8 @@ import { FoodResponse } from '../food-types';
 import { FoodService } from '../food-service';
 import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 import { FoodDialog } from '../food-dialog/food-dialog';
+import { FoodDetailsDialog } from '../food-details-dialog/food-details-dialog';
+import { FoodDetailsDialogResult } from '../food-details-dialog/food-details-dialog-types';
 import { CreateFoodConsumptionDialog } from '../../food-consumption/create-food-consumption-dialog/create-food-consumption-dialog';
 
 @Component({
@@ -43,26 +45,30 @@ export class FoodCard {
     });
   }
 
-  public openEditDialog(event: Event): void {
+  public openDetailsDialog(event: Event): void {
     event.stopPropagation();
 
-    const item = this.food();
-    if (!item.canEdit) {
-      return;
-    }
-
     this.dialog
-      .open(FoodDialog, {
+      .open<FoodDetailsDialog, { food: FoodResponse }, FoodDetailsDialogResult>(FoodDetailsDialog, {
         data: {
-          food: item,
+          food: this.food(),
         },
+        width: '480px',
+        maxWidth: '95vw',
       })
       .afterClosed()
       .subscribe((result) => {
-        if (result) {
-          this.changed.emit();
+        if (result === 'consume') {
+          this.openConsumeDialog();
+        } else if (result === 'edit') {
+          this.openEditModal();
         }
       });
+  }
+
+  public openEditDialog(event: Event): void {
+    event.stopPropagation();
+    this.openEditModal();
   }
 
   public openDeleteDialog(event: Event): void {
@@ -91,6 +97,28 @@ export class FoodCard {
         this.foodService.deleteFood(item.id).subscribe(() => {
           this.changed.emit();
         });
+      });
+  }
+
+  private openEditModal(): void {
+    const item = this.food();
+    if (!item.canEdit) {
+      return;
+    }
+
+    this.dialog
+      .open(FoodDialog, {
+        data: {
+          food: item,
+        },
+        width: '560px',
+        maxWidth: '95vw',
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (result) {
+          this.changed.emit();
+        }
       });
   }
 }

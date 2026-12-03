@@ -41,6 +41,31 @@
       </div>
     </div>
 
+    @if (food().containsAspartame || food().containsGelatin) {
+      <div class="warning-badges">
+        @if (food().containsAspartame) {
+          <div
+            class="warning-chip warning-aspartame"
+            [matTooltip]="'food.aspartameWarningTooltip' | translate"
+            [attr.aria-label]="'food.aspartameWarningTooltip' | translate"
+          >
+            <mat-icon>warning_amber</mat-icon>
+            <span>{{ 'food.aspartame' | translate }}</span>
+          </div>
+        }
+        @if (food().containsGelatin) {
+          <div
+            class="warning-chip warning-gelatin"
+            [matTooltip]="'food.gelatinWarningTooltip' | translate"
+            [attr.aria-label]="'food.gelatinWarningTooltip' | translate"
+          >
+            <mat-icon>info_outline</mat-icon>
+            <span>{{ 'food.gelatin' | translate }}</span>
+          </div>
+        }
+      </div>
+    }
+
     <mat-divider />
 
     <div class="card-footer">
@@ -55,10 +80,31 @@
             <span>{{ 'food.private' | translate }}</span>
           </div>
         }
+        @if (!food().canEdit) {
+          <div
+            class="readonly-indicator"
+            [matTooltip]="'food.readOnlyTooltip' | translate"
+            [attr.aria-label]="'food.readOnlyTooltip' | translate"
+          >
+            <mat-icon>lock_outline</mat-icon>
+            <span>{{ 'foodType.readOnly' | translate }}</span>
+          </div>
+        }
       </div>
 
-      @if (food().canEdit) {
-        <div class="card-actions">
+      <div class="card-actions">
+        <button
+          matIconButton
+          type="button"
+          class="action-btn details-btn"
+          (click)="openDetailsDialog($event)"
+          [matTooltip]="'food.details' | translate"
+          [attr.aria-label]="'food.details' | translate"
+        >
+          <mat-icon>info_outline</mat-icon>
+        </button>
+
+        @if (food().canEdit) {
           <button
             matIconButton
             type="button"
@@ -79,17 +125,8 @@
           >
             <mat-icon>delete_outline</mat-icon>
           </button>
-        </div>
-      } @else {
-        <div
-          class="readonly-indicator"
-          [matTooltip]="'food.readOnlyTooltip' | translate"
-          [attr.aria-label]="'food.readOnlyTooltip' | translate"
-        >
-          <mat-icon>lock_outline</mat-icon>
-          <span>{{ 'foodType.readOnly' | translate }}</span>
-        </div>
-      }
+        }
+      </div>
     </div>
   </mat-card-content>
 </mat-card>

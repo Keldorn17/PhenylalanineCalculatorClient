@@ -17,14 +17,25 @@ import {
 } from '@angular/material/autocomplete';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FoodService } from '../food-service';
-import { FoodRequest } from '../food-types';
+import { FoodRequest, FoodResponse } from '../food-types';
 import { FoodTypeService } from '../../food-type/food-type-service';
 import { FoodTypeResponse } from '../../food-type/food-type-types';
 import { FoodDialogData, PheInputMode } from './food-dialog-types';
+
+const OPTIONAL_MACRO_KEYS = [
+  'fat',
+  'saturatedFat',
+  'carbohydrates',
+  'sugars',
+  'fiber',
+  'salt',
+  'sodium',
+] as const;
 
 @Component({
   selector: 'food-dialog',
@@ -40,6 +51,7 @@ import { FoodDialogData, PheInputMode } from './food-dialog-types';
     MatAutocompleteModule,
     MatButtonToggleModule,
     MatSlideToggleModule,
+    MatExpansionModule,
     TranslatePipe,
   ],
   templateUrl: './food-dialog.html',
@@ -60,6 +72,10 @@ export class FoodDialog implements OnInit {
   protected readonly foodTypes = signal<FoodTypeResponse[]>([]);
   protected readonly foodTypeSearchText = signal<string>(this.data?.food?.foodTypeName ?? '');
   protected readonly selectedFoodType = signal<FoodTypeResponse | null>(null);
+  protected readonly additionalNutritionExpanded = signal<boolean>(
+    this.hasAnyOptionalMacro(this.data?.food),
+  );
+  protected readonly filledOptionalMacrosCount = signal<number>(0);
 
   protected readonly filteredFoodTypes = computed(() => {
     const query = this.foodTypeSearchText().trim().toLowerCase();
@@ -82,10 +98,25 @@ export class FoodDialog implements OnInit {
       this.data?.food?.phenylalanine ?? null,
       this.isEditMode ? [Validators.required, Validators.min(0)] : [],
     ],
+    fat: [this.data?.food?.fat ?? null, [Validators.min(0)]],
+    saturatedFat: [this.data?.food?.saturatedFat ?? null, [Validators.min(0)]],
+    carbohydrates: [this.data?.food?.carbohydrates ?? null, [Validators.min(0)]],
+    sugars: [this.data?.food?.sugars ?? null, [Validators.min(0)]],
+    fiber: [this.data?.food?.fiber ?? null, [Validators.min(0)]],
+    salt: [this.data?.food?.salt ?? null, [Validators.min(0)]],
+    sodium: [this.data?.food?.sodium ?? null, [Validators.min(0)]],
+    containsAspartame: [this.data?.food?.containsAspartame ?? false],
+    containsGelatin: [this.data?.food?.containsGelatin ?? false],
     isPrivate: [this.data?.food?.isPrivate ?? false],
   });
 
   constructor() {
+    this.filledOptionalMacrosCount.set(this.countFilledOptionalMacros());
+
+    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.filledOptionalMacrosCount.set(this.countFilledOptionalMacros());
+    });
+
     this.form.valueChanges
       .pipe(
         filter(() => this.errorMessage() !== null),
@@ -149,6 +180,13 @@ export class FoodDialog implements OnInit {
     this.form.get('foodTypeSearch')?.setValue('');
   }
 
+  protected hasOptionalMacroErrors(): boolean {
+    return OPTIONAL_MACRO_KEYS.some((key) => {
+      const control = this.form.get(key);
+      return Boolean(control?.invalid && control?.touched);
+    });
+  }
+
   protected canSubmit(): boolean {
     if (this.form.invalid || this.isLoading()) {
       return false;
@@ -170,33 +208,19 @@ export class FoodDialog implements OnInit {
   protected save(): void {
     if (!this.canSubmit()) {
       this.form.markAllAsTouched();
+      if (this.hasOptionalMacroErrors()) {
+        this.additionalNutritionExpanded.set(true);
+      }
       return;
     }
 
     this.errorMessage.set(null);
     this.isLoading.set(true);
 
-    const name = String(this.form.value.name).trim();
-    const protein = Number(this.form.value.protein);
-    const calories = Number(this.form.value.calories);
-    const isPrivate = Boolean(this.form.value.isPrivate);
-    const selectedType = this.selectedFoodType();
+    const payload = this.buildPayload();
 
     if (this.isEditMode && this.data?.food) {
-      const updatePayload: FoodRequest = {
-        name,
-        protein,
-        calories,
-        isPrivate,
-      };
-      if (selectedType) {
-        updatePayload.foodTypeId = selectedType.id;
-      }
-      if (this.pheMode() === 'direct') {
-        updatePayload.phenylalanine = Number(this.form.value.phenylalanine);
-      }
-
-      this.foodService.putFood(this.data.food.id, updatePayload).subscribe({
+      this.foodService.putFood(this.data.food.id, payload).subscribe({
         next: (updated) => {
           this.isLoading.set(false);
           this.dialogRef.close(updated);
@@ -209,22 +233,7 @@ export class FoodDialog implements OnInit {
       return;
     }
 
-    const createPayload: FoodRequest = {
-      name,
-      protein,
-      calories,
-      isPrivate,
-    };
-
-    if (selectedType) {
-      createPayload.foodTypeId = selectedType.id;
-    }
-
-    if (this.pheMode() === 'direct') {
-      createPayload.phenylalanine = Number(this.form.value.phenylalanine);
-    }
-
-    this.foodService.postFood(createPayload).subscribe({
+    this.foodService.postFood(payload).subscribe({
       next: (created) => {
         this.isLoading.set(false);
         this.dialogRef.close(created);
@@ -234,6 +243,58 @@ export class FoodDialog implements OnInit {
         this.errorMessage.set('food.dialog.errorCreateFailed');
       },
     });
+  }
+
+  private buildPayload(): FoodRequest {
+    const val = this.form.value;
+    const payload: FoodRequest = {
+      name: String(val.name).trim(),
+      protein: Number(val.protein),
+      calories: Number(val.calories),
+      isPrivate: Boolean(val.isPrivate),
+      containsAspartame: Boolean(val.containsAspartame),
+      containsGelatin: Boolean(val.containsGelatin),
+    };
+
+    const selectedType = this.selectedFoodType();
+    if (selectedType) {
+      payload.foodTypeId = selectedType.id;
+    }
+
+    if (this.pheMode() === 'direct') {
+      payload.phenylalanine = Number(val.phenylalanine);
+    }
+
+    for (const key of OPTIONAL_MACRO_KEYS) {
+      const parsed = this.toOptionalNumber(val[key]);
+      if (parsed !== undefined) {
+        payload[key] = parsed;
+      }
+    }
+
+    return payload;
+  }
+
+  private toOptionalNumber(value: unknown): number | undefined {
+    if (value === null || value === undefined || value === '') {
+      return undefined;
+    }
+    const parsed = Number(value);
+    return Number.isNaN(parsed) ? undefined : parsed;
+  }
+
+  private hasAnyOptionalMacro(food?: FoodResponse): boolean {
+    if (!food) {
+      return false;
+    }
+    return OPTIONAL_MACRO_KEYS.some((key) => food[key] !== null && food[key] !== undefined);
+  }
+
+  private countFilledOptionalMacros(): number {
+    return OPTIONAL_MACRO_KEYS.reduce((count, key) => {
+      const val = this.form.get(key)?.value;
+      return this.toOptionalNumber(val) !== undefined ? count + 1 : count;
+    }, 0);
   }
 
   private loadFoodTypes(): void {
