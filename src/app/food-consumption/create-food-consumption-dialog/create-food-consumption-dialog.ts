@@ -98,7 +98,7 @@ export class CreateFoodConsumptionDialog {
       .subscribe({
         next: (created) => {
           this.isLoading.set(false);
-          this.progressBarService.triggerRefresh(consumedAt);
+          this.progressBarService.triggerRefresh();
           this.dialogRef.close(created);
         },
         error: () => {

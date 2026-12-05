@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { Subject } from 'rxjs';
 
 export interface ProgressBarRefreshEvent {
   date: Date;
@@ -10,10 +11,10 @@ export interface ProgressBarRefreshEvent {
 })
 export class ProgressBarService {
   private readonly activeDateSignal = signal<Date>(new Date());
-  private readonly refreshSignal = signal<ProgressBarRefreshEvent | null>(null);
+  private readonly refreshSubject = new Subject<ProgressBarRefreshEvent>();
 
   public readonly activeDate = this.activeDateSignal.asReadonly();
-  public readonly refreshEvent = this.refreshSignal.asReadonly();
+  public readonly refreshEvent$ = this.refreshSubject.asObservable();
 
   public setActiveDate(date: Date): void {
     this.activeDateSignal.set(date);
@@ -24,7 +25,7 @@ export class ProgressBarService {
     if (date) {
       this.activeDateSignal.set(date);
     }
-    this.refreshSignal.set({
+    this.refreshSubject.next({
       date: targetDate,
       timestamp: Date.now(),
     });

@@ -78,7 +78,7 @@ export class FoodConsumptionCard {
 
         const item = this.consumption();
         this.foodConsumptionService.deleteFoodConsumption(item.id).subscribe(() => {
-          this.progressBarService.triggerRefresh(new Date(item.consumedAt));
+          this.progressBarService.triggerRefresh();
           this.changed.emit();
         });
       });
