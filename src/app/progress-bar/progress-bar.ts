@@ -1,13 +1,13 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, filter, map, of, switchMap } from 'rxjs';
+import { catchError, map, of, switchMap } from 'rxjs';
 import { ProgressBarService } from './progress-bar-service';
 import { DailyIntakeService } from '../daily-intake/daily-intake-service';
 import { UserService } from '../user/user-service';
@@ -99,9 +99,8 @@ export class ProgressBar {
   });
 
   constructor() {
-    toObservable(this.progressBarService.refreshEvent)
+    this.progressBarService.refreshEvent$
       .pipe(
-        filter((event) => event !== null),
         switchMap((event) =>
           this.dailyIntakeService.getDailyIntake(event.date).pipe(
             catchError(() =>
