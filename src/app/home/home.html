@@ -2,6 +2,9 @@
   <progress-bar
     [total]="dailyIntake().dailyLimit"
     [current]="dailyIntake().consumedPhenylalanine"
+    [nutrition]="dailyIntake().nutrition ?? null"
+    [warnings]="dailyIntake().warnings ?? null"
+    [showDetailsToggle]="true"
   />
 
   <date-switcher [selectedDate]="selectedDate()" (dateChange)="selectDate($event)" />

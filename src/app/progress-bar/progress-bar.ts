@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatCard, MatCardContent } from '@angular/material/card';
@@ -6,12 +6,16 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatIcon } from '@angular/material/icon';
 import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatDivider } from '@angular/material/list';
+import { MatTooltip } from '@angular/material/tooltip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { ProgressBarService } from './progress-bar-service';
 import { DailyIntakeService } from '../daily-intake/daily-intake-service';
+import { DailyIngredientWarnings, DailyNutritionSummary } from '../daily-intake/daily-intake-types';
 import { UserService } from '../user/user-service';
 import { DailyLimitDialog } from '../daily-limit-dialog/daily-limit-dialog';
+import { DailyIntakeDetails } from './daily-intake-details/daily-intake-details';
 
 @Component({
   selector: 'progress-bar',
@@ -22,7 +26,10 @@ import { DailyLimitDialog } from '../daily-limit-dialog/daily-limit-dialog';
     MatProgressBar,
     MatIcon,
     MatButton,
+    MatDivider,
+    MatTooltip,
     TranslatePipe,
+    DailyIntakeDetails,
   ],
   templateUrl: './progress-bar.html',
   styleUrl: './progress-bar.scss',
@@ -38,9 +45,35 @@ export class ProgressBar {
   public readonly unit = input<string>('mg');
   public readonly title = input<string>();
   public readonly height = input<number>(18);
+  public readonly nutrition = input<DailyNutritionSummary | null>(null);
+  public readonly warnings = input<DailyIngredientWarnings | null>(null);
+  public readonly showDetailsToggle = input<boolean>(false);
 
   public readonly displayCurrent = linkedSignal<number>(() => this.current());
   public readonly displayTotal = linkedSignal<number | null>(() => this.total());
+  public readonly displayNutrition = linkedSignal<DailyNutritionSummary | null>(() =>
+    this.nutrition(),
+  );
+  public readonly displayWarnings = linkedSignal<DailyIngredientWarnings | null>(() =>
+    this.warnings(),
+  );
+  public readonly detailsExpanded = signal<boolean>(false);
+
+  public readonly hasAspartameWarning = computed((): boolean =>
+    Boolean(this.displayWarnings()?.containsAspartame),
+  );
+  public readonly aspartameCount = computed(
+    (): number => this.displayWarnings()?.aspartameEntryCount ?? 0,
+  );
+  public readonly hasGelatinWarning = computed((): boolean =>
+    Boolean(this.displayWarnings()?.containsGelatin),
+  );
+  public readonly gelatinCount = computed(
+    (): number => this.displayWarnings()?.gelatinEntryCount ?? 0,
+  );
+  public readonly hasWarnings = computed(
+    (): boolean => this.hasAspartameWarning() || this.hasGelatinWarning(),
+  );
 
   public readonly hasDailyLimit = computed((): boolean => {
     const tot = this.displayTotal();
@@ -109,12 +142,16 @@ export class ProgressBar {
                   date: event.date,
                   consumedPhenylalanine: 0,
                   dailyLimit: user.dailyLimit,
+                  nutrition: null,
+                  warnings: null,
                 })),
                 catchError(() =>
                   of({
                     date: event.date,
                     consumedPhenylalanine: 0,
                     dailyLimit: this.displayTotal(),
+                    nutrition: null,
+                    warnings: null,
                   }),
                 ),
               ),
@@ -126,7 +163,13 @@ export class ProgressBar {
       .subscribe((intake) => {
         this.displayCurrent.set(intake.consumedPhenylalanine);
         this.displayTotal.set(intake.dailyLimit);
+        this.displayNutrition.set(intake.nutrition ?? null);
+        this.displayWarnings.set(intake.warnings ?? null);
       });
+  }
+
+  protected toggleDetails(): void {
+    this.detailsExpanded.update((expanded) => !expanded);
   }
 
   protected openSetLimitDialog(): void {

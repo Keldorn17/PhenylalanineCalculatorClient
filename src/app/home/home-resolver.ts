@@ -16,6 +16,8 @@ export const getDailyIntakeResolver: ResolveFn<
         date: today,
         consumedPhenylalanine: 0,
         dailyLimit: null,
+        nutrition: null,
+        warnings: null,
       }),
     ),
   );
