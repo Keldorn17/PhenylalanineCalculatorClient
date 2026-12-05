@@ -44,42 +44,113 @@
     </div>
 
     <div class="progress-footer">
-      @if (!hasDailyLimit()) {
-        <div class="no-limit-footer">
+      <div class="footer-left">
+        @if (!hasDailyLimit()) {
           <span class="status-info no-limit">
             <mat-icon>info_outline</mat-icon>
             <span>{{ 'progressBar.noLimit' | translate }}</span>
           </span>
-          <button mat-button class="set-limit-btn" (click)="openSetLimitDialog()">
-            <mat-icon>add</mat-icon>
-            <span>{{ 'progressBar.setLimit' | translate }}</span>
-          </button>
+        } @else if (isOverLimit()) {
+          <span class="status-info over-limit">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{
+              'progressBar.exceeded'
+                | translate: { amount: (exceeded() | number: '1.0-2'), unit: unit() }
+            }}</span>
+          </span>
+        } @else if (isAtLimit()) {
+          <span class="status-info at-limit">
+            <mat-icon>lock</mat-icon>
+            <span>{{ 'progressBar.limitReached' | translate }}</span>
+          </span>
+        } @else {
+          <span class="status-info in-progress">
+            <span>{{
+              'progressBar.remaining'
+                | translate
+                  : {
+                      amount: (remaining() | number: '1.0-2'),
+                      unit: unit(),
+                    }
+            }}</span>
+          </span>
+        }
+
+        @if (showDetailsToggle() && hasWarnings() && !detailsExpanded()) {
+          <div class="footer-warnings">
+            @if (hasAspartameWarning()) {
+              <span
+                class="warning-chip warning-aspartame"
+                [matTooltip]="
+                  'progressBar.aspartameTooltip' | translate: { count: aspartameCount() }
+                "
+                [attr.aria-label]="
+                  'progressBar.aspartameTooltip' | translate: { count: aspartameCount() }
+                "
+              >
+                <mat-icon>warning_amber</mat-icon>
+                <span>{{
+                  'progressBar.aspartameChip' | translate: { count: aspartameCount() }
+                }}</span>
+              </span>
+            }
+            @if (hasGelatinWarning()) {
+              <span
+                class="warning-chip warning-gelatin"
+                [matTooltip]="'progressBar.gelatinTooltip' | translate: { count: gelatinCount() }"
+                [attr.aria-label]="
+                  'progressBar.gelatinTooltip' | translate: { count: gelatinCount() }
+                "
+              >
+                <mat-icon>info_outline</mat-icon>
+                <span>{{ 'progressBar.gelatinChip' | translate: { count: gelatinCount() } }}</span>
+              </span>
+            }
+          </div>
+        }
+      </div>
+
+      @if (!hasDailyLimit() || showDetailsToggle()) {
+        <div class="footer-actions">
+          @if (!hasDailyLimit()) {
+            <button mat-button type="button" class="set-limit-btn" (click)="openSetLimitDialog()">
+              <mat-icon>add</mat-icon>
+              <span>{{ 'progressBar.setLimit' | translate }}</span>
+            </button>
+          }
+
+          @if (showDetailsToggle()) {
+            <button
+              mat-button
+              type="button"
+              class="details-toggle-btn"
+              (click)="toggleDetails()"
+              [attr.aria-expanded]="detailsExpanded()"
+              aria-controls="daily-intake-details-panel"
+            >
+              <span>{{
+                (detailsExpanded() ? 'progressBar.hideDetails' : 'progressBar.showDetails')
+                  | translate
+              }}</span>
+              <mat-icon iconPositionEnd class="toggle-chevron" [class.expanded]="detailsExpanded()">
+                expand_more
+              </mat-icon>
+            </button>
+          }
         </div>
-      } @else if (isOverLimit()) {
-        <span class="status-info over-limit">
-          <mat-icon>error_outline</mat-icon>
-          <span>{{
-            'progressBar.exceeded'
-              | translate: { amount: (exceeded() | number: '1.0-2'), unit: unit() }
-          }}</span>
-        </span>
-      } @else if (isAtLimit()) {
-        <span class="status-info at-limit">
-          <mat-icon>lock</mat-icon>
-          <span>{{ 'progressBar.limitReached' | translate }}</span>
-        </span>
-      } @else {
-        <span class="status-info in-progress">
-          <span>{{
-            'progressBar.remaining'
-              | translate
-                : {
-                    amount: (remaining() | number: '1.0-2'),
-                    unit: unit(),
-                  }
-          }}</span>
-        </span>
       }
     </div>
+
+    @if (showDetailsToggle() && detailsExpanded()) {
+      <div
+        id="daily-intake-details-panel"
+        class="details-panel"
+        role="region"
+        [attr.aria-label]="'progressBar.detailsRegionLabel' | translate"
+      >
+        <mat-divider />
+        <daily-intake-details [nutrition]="displayNutrition()" [warnings]="displayWarnings()" />
+      </div>
+    }
   </mat-card-content>
 </mat-card>

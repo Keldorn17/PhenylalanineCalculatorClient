@@ -1,0 +1,98 @@
+<div class="details-wrapper">
+  @if (hasWarnings()) {
+    <section class="warnings-section">
+      <h3 class="section-heading">{{ 'progressBar.warningsTitle' | translate }}</h3>
+      <div class="warning-list">
+        @if (hasAspartameWarning()) {
+          <div class="warning-banner warning-aspartame">
+            <mat-icon>warning_amber</mat-icon>
+            <span>
+              {{
+                (aspartameCount() === 1
+                  ? 'progressBar.aspartameWarningBanner'
+                  : 'progressBar.aspartameWarningBannerPlural'
+                ) | translate: { count: aspartameCount() }
+              }}
+            </span>
+          </div>
+        }
+        @if (hasGelatinWarning()) {
+          <div class="warning-banner warning-gelatin">
+            <mat-icon>info_outline</mat-icon>
+            <span>
+              {{
+                (gelatinCount() === 1
+                  ? 'progressBar.gelatinWarningBanner'
+                  : 'progressBar.gelatinWarningBannerPlural'
+                ) | translate: { count: gelatinCount() }
+              }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="nutrition-section">
+    @if (!hasAnyNutrition()) {
+      <p class="empty-details">{{ 'progressBar.noDetails' | translate }}</p>
+    } @else {
+      @if (hasCoreNutrition()) {
+        <div class="core-section">
+          <h3 class="section-heading">{{ 'progressBar.nutritionTitle' | translate }}</h3>
+          <div class="core-macros-grid">
+            @if (hasCalories()) {
+              <div class="core-macro-card">
+                <div class="macro-label">
+                  <mat-icon>local_fire_department</mat-icon>
+                  <span>{{ 'food.calories' | translate }}</span>
+                </div>
+                <div class="macro-value">
+                  <span class="number">{{ nutrition()!.calories! | number: '1.0-2' }}</span>
+                  <span class="unit">kcal</span>
+                </div>
+              </div>
+            }
+            @if (hasProtein()) {
+              <div class="core-macro-card">
+                <div class="macro-label">
+                  <mat-icon>egg_alt</mat-icon>
+                  <span>{{ 'food.protein' | translate }}</span>
+                </div>
+                <div class="macro-value">
+                  <span class="number">{{ nutrition()!.protein! | number: '1.0-2' }}</span>
+                  <span class="unit">g</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (nutrientGroups().length > 0) {
+        <div class="additional-section">
+          <h3 class="section-heading">{{ 'progressBar.additionalNutritionTitle' | translate }}</h3>
+          <div class="nutrient-groups-grid">
+            @for (group of nutrientGroups(); track group.key) {
+              <div class="nutrient-group-card">
+                <div class="group-header">{{ group.titleKey | translate }}</div>
+                <div class="nutrition-table">
+                  @for (row of group.rows; track row.key) {
+                    <div class="nutrition-row" [class.sub-row]="row.isSubRow">
+                      <span class="row-label">{{ row.labelKey | translate }}</span>
+                      <span class="row-value"
+                        >{{ row.value | number: '1.0-2' }} {{ row.unit }}</span
+                      >
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <p class="empty-details">{{ 'progressBar.noAdditionalNutrition' | translate }}</p>
+      }
+    }
+  </section>
+</div>
