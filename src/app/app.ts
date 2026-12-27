@@ -8,6 +8,10 @@ import { Navigation } from './navigation/navigation';
 import { DailyLimitDialog } from './daily-limit-dialog/daily-limit-dialog';
 import { Footer } from './footer/footer';
 import { CookieBanner } from './cookie-banner/cookie-banner';
+import {
+  SUPPORTED_LANGUAGES,
+  resolveInitialLanguage,
+} from './cookie-consent/cookie-consent-initializer';
 
 @Component({
   selector: 'app-root',
@@ -25,18 +29,11 @@ export class App implements OnInit {
   protected readonly title = signal('PheSimple');
 
   constructor() {
-    this.translateService.addLangs(['en', 'hu']);
+    this.translateService.addLangs([...SUPPORTED_LANGUAGES]);
 
-    const savedLang = typeof localStorage !== 'undefined' ? localStorage.getItem('lang') : null;
-    const browserLang = this.translateService.getBrowserLang();
-    const initialLang =
-      savedLang && ['en', 'hu'].includes(savedLang)
-        ? savedLang
-        : browserLang && ['en', 'hu'].includes(browserLang)
-          ? browserLang
-          : 'en';
-
-    this.translateService.use(initialLang);
+    if (!this.translateService.getCurrentLang()) {
+      this.translateService.use(resolveInitialLanguage(this.translateService));
+    }
   }
 
   public ngOnInit(): void {

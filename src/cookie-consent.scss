@@ -1,0 +1,88 @@
+#cc-main {
+  --cc-font-family: Roboto, 'Helvetica Neue', sans-serif;
+  --cc-modal-border-radius: var(--mat-sys-corner-large, 16px);
+  --cc-btn-border-radius: var(--mat-sys-corner-small, 8px);
+
+  --cc-bg: var(--mat-sys-surface-container);
+  --cc-primary-color: var(--mat-sys-on-surface);
+  --cc-secondary-color: var(--mat-sys-on-surface-variant);
+  --cc-link-color: var(--mat-sys-primary);
+
+  --cc-btn-primary-bg: var(--mat-sys-primary);
+  --cc-btn-primary-color: var(--mat-sys-on-primary);
+  --cc-btn-primary-border-color: var(--cc-btn-primary-bg);
+  --cc-btn-primary-hover-bg: color-mix(in srgb, var(--mat-sys-primary) 85%, #000000);
+  --cc-btn-primary-hover-color: var(--mat-sys-on-primary);
+  --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg);
+
+  --cc-btn-secondary-bg: var(--mat-sys-secondary-container);
+  --cc-btn-secondary-color: var(--mat-sys-on-secondary-container);
+  --cc-btn-secondary-border-color: var(--cc-btn-secondary-bg);
+  --cc-btn-secondary-hover-bg: color-mix(
+    in srgb,
+    var(--mat-sys-secondary-container) 88%,
+    var(--mat-sys-on-secondary-container)
+  );
+  --cc-btn-secondary-hover-color: var(--mat-sys-on-secondary-container);
+  --cc-btn-secondary-hover-border-color: var(--cc-btn-secondary-hover-bg);
+
+  --cc-separator-border-color: var(--mat-sys-outline-variant);
+
+  --cc-toggle-on-bg: var(--mat-sys-primary);
+  --cc-toggle-off-bg: var(--mat-sys-outline);
+  --cc-toggle-on-knob-bg: var(--mat-sys-on-primary);
+  --cc-toggle-off-knob-bg: var(--mat-sys-surface);
+  --cc-toggle-enabled-icon-color: var(--cc-bg);
+  --cc-toggle-disabled-icon-color: var(--cc-bg);
+  --cc-toggle-readonly-bg: var(--mat-sys-outline-variant);
+  --cc-toggle-readonly-knob-bg: var(--mat-sys-surface);
+  --cc-toggle-readonly-knob-icon-color: var(--mat-sys-on-surface-variant);
+
+  --cc-section-category-border: var(--mat-sys-outline-variant);
+  --cc-cookie-category-block-bg: var(--mat-sys-surface-container-high);
+  --cc-cookie-category-block-border: var(--mat-sys-outline-variant);
+  --cc-cookie-category-block-hover-bg: var(--mat-sys-surface-container-highest);
+  --cc-cookie-category-block-hover-border: var(--mat-sys-outline-variant);
+  --cc-cookie-category-expanded-block-bg: transparent;
+  --cc-cookie-category-expanded-block-hover-bg: var(--mat-sys-outline-variant);
+
+  --cc-overlay-bg: rgba(0, 0, 0, 0.55);
+  --cc-webkit-scrollbar-bg: var(--mat-sys-outline-variant);
+  --cc-webkit-scrollbar-hover-bg: var(--mat-sys-outline);
+
+  --cc-footer-bg: var(--mat-sys-surface-container-low);
+  --cc-footer-color: var(--mat-sys-on-surface-variant);
+  --cc-footer-border-color: var(--mat-sys-outline-variant);
+
+  .cm,
+  .pm {
+    border: 1px solid var(--mat-sys-outline-variant);
+    box-shadow: var(--mat-sys-level3);
+  }
+
+  @media screen and (max-width: 640px) {
+    .pm {
+      border: none;
+    }
+  }
+}
+
+html.dark #cc-main,
+html[data-theme='dark'] #cc-main,
+html.cc--darkmode #cc-main {
+  --cc-link-color: color-mix(
+    in srgb,
+    var(--mat-sys-primary) 50%,
+    var(--mat-sys-on-primary-container)
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) #cc-main {
+    --cc-link-color: color-mix(
+      in srgb,
+      var(--mat-sys-primary) 50%,
+      var(--mat-sys-on-primary-container)
+    );
+  }
+}

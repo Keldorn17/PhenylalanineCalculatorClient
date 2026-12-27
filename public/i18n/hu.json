@@ -322,7 +322,7 @@
     "previousPage": "Előző oldal",
     "firstPage": "Első oldal",
     "lastPage": "Utolsó oldal",
-    "range": "{{start}} – {{end}} / {{length}}",
+    "range": "{{start}} - {{end}} / {{length}}",
     "rangeZero": "0 / {{length}}"
   },
   "cookieBanner": {
@@ -331,5 +331,34 @@
     "message": "A PheSimple kizárólag a hitelesítéshez, biztonsághoz, valamint a nyelvi és téma-beállítások megjegyzéséhez feltétlenül szükséges sütiket és böngésző-tárhelyet használ. Reklám- vagy követő sütiket nem alkalmazunk.",
     "learnMore": "Adatkezelési tájékoztató",
     "accept": "Elfogadom"
+  },
+  "cookieConsent": {
+    "consentModal": {
+      "title": "Sütiket használunk",
+      "description": "Sütiket használunk a weboldal megfelelő működéséhez, valamint az Ön hozzájárulásával annak megértéséhez, hogyan használja az oldalt.",
+      "acceptAllBtn": "Összes elfogadása",
+      "acceptNecessaryBtn": "Összes elutasítása",
+      "showPreferencesBtn": "Beállítások kezelése",
+      "footer": "<a href=\"/terms-and-privacy\" class=\"cc__link\">Adatkezelési tájékoztató</a>"
+    },
+    "preferencesModal": {
+      "title": "Sütibeállítások",
+      "acceptAllBtn": "Összes elfogadása",
+      "acceptNecessaryBtn": "Összes elutasítása",
+      "savePreferencesBtn": "Beállítások mentése",
+      "closeIconLabel": "Bezárás",
+      "sections": [
+        {
+          "title": "Feltétlenül szükséges sütik",
+          "description": "Ezek a sütik elengedhetetlenek a weboldal működéséhez, és nem kapcsolhatók ki.",
+          "linkedCategory": "necessary"
+        },
+        {
+          "title": "Teljesítmény és analitika",
+          "description": "Ezek a sütik információkat gyűjtenek arról, hogyan használja a weboldalunkat.",
+          "linkedCategory": "analytics"
+        }
+      ]
+    }
   }
 }
