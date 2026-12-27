@@ -7,7 +7,6 @@ import { UserService } from './user/user-service';
 import { Navigation } from './navigation/navigation';
 import { DailyLimitDialog } from './daily-limit-dialog/daily-limit-dialog';
 import { Footer } from './footer/footer';
-import { CookieBanner } from './cookie-banner/cookie-banner';
 import {
   SUPPORTED_LANGUAGES,
   resolveInitialLanguage,
@@ -15,7 +14,7 @@ import {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navigation, Footer, CookieBanner],
+  imports: [RouterOutlet, Navigation, Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

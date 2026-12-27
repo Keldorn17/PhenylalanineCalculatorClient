@@ -15,6 +15,7 @@
     "addFoodType": "Add Food Type"
   },
   "settings": {
+    "userSettings": "User Settings",
     "manageAccount": "Manage Account",
     "language": "Language",
     "theme": "Theme",
@@ -324,13 +325,6 @@
     "lastPage": "Last page",
     "range": "{{start}} - {{end}} of {{length}}",
     "rangeZero": "0 of {{length}}"
-  },
-  "cookieBanner": {
-    "ariaLabel": "Cookie notice",
-    "title": "Cookies & Browser Storage",
-    "message": "PheSimple uses only strictly necessary cookies and browser storage for authentication, security, and saving your language and theme preferences. We do not use advertising or tracking cookies.",
-    "learnMore": "Privacy Policy",
-    "accept": "Accept"
   },
   "cookieConsent": {
     "consentModal": {

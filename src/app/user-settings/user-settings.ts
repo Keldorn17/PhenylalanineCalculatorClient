@@ -37,6 +37,7 @@ export class UserSettings {
 
   protected readonly isOpen = signal(false);
   protected readonly currentView = signal<'main' | 'language'>('main');
+  protected readonly isUserSettingsExpanded = signal(false);
 
   protected readonly languages: LanguageOption[] = [
     { code: 'en', label: 'language.english' },
@@ -75,12 +76,18 @@ export class UserSettings {
     }
     if (!this.isOpen()) {
       this.currentView.set('main');
+      this.isUserSettingsExpanded.set(false);
     }
   }
 
   protected closeMenu(): void {
     this.isOpen.set(false);
     this.currentView.set('main');
+    this.isUserSettingsExpanded.set(false);
+  }
+
+  protected toggleUserSettings(): void {
+    this.isUserSettingsExpanded.update((expanded) => !expanded);
   }
 
   protected openLanguageView(): void {
@@ -124,6 +131,14 @@ export class UserSettings {
     if (event.key === 'Escape') {
       this.closeMenu();
     }
+  }
+
+  protected logout(): void {
+    this.closeMenu();
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    this.authService.logout();
   }
 
   protected deactivate(): void {
