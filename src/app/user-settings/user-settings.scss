@@ -12,7 +12,7 @@
 .floating-panel {
   margin-top: 0.5rem;
   max-width: 280px;
-  min-width: 200px;
+  min-width: 240px;
   border-radius: var(--mat-sys-corner-large);
   background-color: var(--mat-sys-surface-container);
   color: var(--mat-sys-on-surface);
@@ -65,11 +65,24 @@
     background-color: var(--mat-sys-secondary-container);
   }
 
+  &.warn {
+    color: var(--mat-sys-error);
+
+    .item-icon {
+      color: var(--mat-sys-error);
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--mat-sys-error) 8%, transparent);
+    }
+  }
+
   .item-icon {
     margin-right: 16px;
     font-size: 20px;
     width: 20px;
     height: 20px;
+    flex-shrink: 0;
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -87,7 +100,16 @@
     font-size: 18px;
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     color: var(--mat-sys-on-surface-variant);
+  }
+
+  .toggle-chevron {
+    transition: transform 0.2s ease;
+
+    &.expanded {
+      transform: rotate(180deg);
+    }
   }
 
   .check-icon {
@@ -97,6 +119,19 @@
     height: 20px;
     color: var(--mat-sys-primary);
   }
+}
+
+.submenu-section {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mat-sys-surface-container-low);
+  animation: slideFadeIn 160ms cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+.submenu-item {
+  padding-left: 32px;
+  height: 40px;
+  font-size: 0.84375rem;
 }
 
 .user-info {

@@ -49,16 +49,6 @@
         <mat-divider />
 
         <div class="menu-section">
-          <button type="button" class="menu-item" (click)="manageAccount()">
-            <mat-icon class="item-icon">manage_accounts</mat-icon>
-            <span class="item-label">{{ 'settings.manageAccount' | translate }}</span>
-            <mat-icon class="chevron-icon">open_in_new</mat-icon>
-          </button>
-        </div>
-
-        <mat-divider />
-
-        <div class="menu-section">
           <button type="button" class="menu-item" (click)="openLanguageView()">
             <mat-icon class="item-icon">translate</mat-icon>
             <span class="item-label">{{ 'settings.language' | translate }}</span>
@@ -79,9 +69,45 @@
         <mat-divider />
 
         <div class="menu-section">
-          <button type="button" class="menu-item warn" (click)="deactivate()">
-            <mat-icon class="item-icon warn">delete</mat-icon>
-            <span class="item-label">{{ 'settings.deactivate' | translate }}</span>
+          <button
+            type="button"
+            class="menu-item"
+            (click)="toggleUserSettings()"
+            [attr.aria-expanded]="isUserSettingsExpanded()"
+            aria-controls="user-settings-submenu"
+          >
+            <mat-icon class="item-icon">settings</mat-icon>
+            <span class="item-label">{{ 'settings.userSettings' | translate }}</span>
+            <mat-icon
+              class="chevron-icon toggle-chevron"
+              [class.expanded]="isUserSettingsExpanded()"
+            >
+              expand_more
+            </mat-icon>
+          </button>
+
+          @if (isUserSettingsExpanded()) {
+            <div id="user-settings-submenu" class="submenu-section">
+              <button type="button" class="menu-item submenu-item" (click)="manageAccount()">
+                <mat-icon class="item-icon">manage_accounts</mat-icon>
+                <span class="item-label">{{ 'settings.manageAccount' | translate }}</span>
+                <mat-icon class="chevron-icon">open_in_new</mat-icon>
+              </button>
+
+              <button type="button" class="menu-item submenu-item warn" (click)="deactivate()">
+                <mat-icon class="item-icon warn">delete</mat-icon>
+                <span class="item-label">{{ 'settings.deactivate' | translate }}</span>
+              </button>
+            </div>
+          }
+        </div>
+
+        <mat-divider />
+
+        <div class="menu-section">
+          <button type="button" class="menu-item warn" (click)="logout()">
+            <mat-icon class="item-icon warn">logout</mat-icon>
+            <span class="item-label">{{ 'common.logout' | translate }}</span>
           </button>
         </div>
       } @else if (currentView() === 'language') {
