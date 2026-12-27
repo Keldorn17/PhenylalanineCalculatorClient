@@ -6,6 +6,8 @@ describe('ThemeService', () => {
 
   beforeEach(() => {
     localStorage.clear();
+    document.documentElement.classList.remove('dark', 'cc--darkmode');
+    document.documentElement.removeAttribute('data-theme');
     service = new ThemeService();
   });
 
@@ -24,9 +26,11 @@ describe('ThemeService', () => {
     service.setTheme(true);
     expect(service.isDark()).toBe(true);
     expect(localStorage.getItem('theme')).toBe('dark');
+    expect(document.documentElement.classList.contains('cc--darkmode')).toBe(true);
 
     service.setTheme(false);
     expect(service.isDark()).toBe(false);
     expect(localStorage.getItem('theme')).toBe('light');
+    expect(document.documentElement.classList.contains('cc--darkmode')).toBe(false);
   });
 });

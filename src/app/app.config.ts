@@ -24,6 +24,7 @@ import { routes } from './app.routes';
 import { authInterceptor } from './auth/auth-interceptor';
 import { AuthService } from './auth/auth-service';
 import { APP_CONFIG, getApiBaseUrl, getKeycloakAuthority } from './config/app-config';
+import { initializeCookieConsent } from './cookie-consent/cookie-consent-initializer';
 import { PaginatorIntlService } from './paginator/paginator-intl-service';
 import { DateTimeIntlService } from './date-time-picker/date-time-intl-service';
 
@@ -57,6 +58,7 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideAppInitializer(() => inject(AuthService).initialize()),
+    provideAppInitializer(() => initializeCookieConsent()),
     provideNativeDateAdapter(),
     importProvidersFrom(OwlDateTimeModule, OwlNativeDateTimeModule),
     provideTranslateService({

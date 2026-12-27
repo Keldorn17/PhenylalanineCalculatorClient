@@ -42,10 +42,12 @@ export class ThemeService {
     }
     const htmlElement = document.documentElement;
     if (isDark) {
+      document.documentElement.classList.add('cc--darkmode');
       htmlElement.setAttribute('data-theme', 'dark');
       htmlElement.classList.add('dark');
       htmlElement.style.colorScheme = 'dark';
     } else {
+      document.documentElement.classList.remove('cc--darkmode');
       htmlElement.setAttribute('data-theme', 'light');
       htmlElement.classList.remove('dark');
       htmlElement.style.colorScheme = 'light';

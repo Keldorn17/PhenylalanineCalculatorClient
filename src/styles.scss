@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use '@danielmoncada/angular-datetime-picker/assets/style/picker.min.css';
 @use 'color-theme' as color-theme;
+@use 'cookie-consent';
 
 @include mat.core();
 @include mat.system-classes();
